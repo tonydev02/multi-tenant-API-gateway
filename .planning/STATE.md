@@ -48,7 +48,13 @@
 ## Render identity follow-up (2026-12-06; pre-PR)
 - `fix/release-build-identity` is based on merged `main` SHA `9fe368940c2c7135ae78b92f0523ab289ad0b635`. Runtime resolution now prefers Render's `RENDER_GIT_COMMIT`, then the embedded SHA, then `unknown`; the Dockerfile build-argument path was independently verified using a synthetic SHA.
 - Follow-up source fingerprint: `5bbbe589d9806b3499c0f0b25476fe451ffbc4494b3fd9948c00294573a1bbb0`. Go 1.25.0: 68 passing test nodes, 4 opt-in skips, 0 failures; separate PG/Redis integrations 4/4, race/vet/build passed, coverage 37.6%. Frontend tests 2/2/build, Compose, local smoke, and full performance profile passed. Details and artifacts are in the engineering verification report.
-- The first Render deployment still returned `{"commit":"unknown"}`. No further production checks, credential probes, writes, loads, or deployment triggers were made after that result. Follow-up PR, CI, merge, single existing-hook deployment, and exact public version verification remain pending.
+- The first Render deployment still returned `{"commit":"unknown"}`. This was the evidence available before the follow-up release; PR #7 later merged, passed CI, and its backend and frontend identities were verified as recorded below. No production writes or load tests were used.
+
+## PR #7 final release verification (2026-12-06)
+- PR #7 source head `7cd9d2b552d3349dead388bbc1006e7f19e677cb` merged to `main` as `6ac86bec105b6427394c1a6ff2a5686b9152184d`; PR and post-merge CI passed. The source fingerprint and detailed local verification are in `docs/verification/engineering-verification-report.md`.
+- Render `/health`, `/readyz`, and `/version` returned 200; backend `/version` matched the merge SHA. Cloudflare Pages `/version.json` reported the same SHA. Low-volume missing/invalid credential GETs returned 401 as expected; no valid credentials or production writes/load were used.
+- `main` still has no branch protection or rulesets. No protection settings were changed.
+- Intermittent 503s/timeouts remain unresolved: provider logs and account settings were unavailable, so no cause is established. The report and operations runbook contain the safe evidence procedure.
 
 
 
@@ -63,12 +69,12 @@
 - When to introduce persistent analytics storage beyond in-process counters.
 
 ## Known blockers
-- Provider dashboard/build settings and provider logs are not accessible from this environment; use the public version endpoints after deployment to establish artifact identity and request provider access to investigate 503s.
+- Provider dashboards/logs remain unavailable; investigate intermittent 503s when access is available, correlating Render lifecycle and health-check events, PostgreSQL/Redis readiness, and Cloudflare edge-to-origin traces. Do not assume cold starts.
 - `main` has no branch protection or repository rulesets. Apply the proposed lightweight rules only after separate approval.
 
-## Next actions (release checklist at this snapshot)
-1. Commit and push the reviewed branch; open a PR to `main`.
-2. Require `Backend Checks` and `Frontend Build` to pass; review the final PR diff and merge without bypassing CI.
-3. Allow the existing deployment workflows to run, then verify frontend `/version.json` and backend `/health`, `/readyz`, `/version` plus safe missing/invalid-credential GETs.
-4. If a regression appears, stop further deploy attempts and assess rollback using the deployment runbook.
-5. Correlate intermittent 503s/timeouts with Render, Cloudflare, PostgreSQL, and Redis evidence when provider logs become available; do not assume cold starts.
+## Release checklist status
+1. Commit, push, open the PR, and merge after green CI: **complete for PR #7**.
+2. Verify provider-reported backend/frontend SHAs against the merged commit: **complete for PR #7**.
+3. Use safe missing/invalid-credential probes without production writes: **complete**.
+4. If a regression appears, stop further deploy attempts and assess rollback using the runbook: **no regression observed; rollback not invoked**.
+5. Correlate intermittent 503s/timeouts with provider evidence when access becomes available: **open; cause unresolved**.
