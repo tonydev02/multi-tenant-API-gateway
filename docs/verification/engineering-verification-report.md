@@ -17,7 +17,7 @@
 
 - The Dockerfile supports embedding a supplied `RENDER_GIT_COMMIT` build argument in the Go binary. The first Render artifact returned `{"commit":"unknown"}`; local build-argument validation did not prove that Render supplies its reserved system value to Docker `ARG`. The backend now prefers Render's documented runtime `RENDER_GIT_COMMIT`, then the embedded value, then `unknown`, and exposes only that commit value.
 - Frontend deployment build writes `dist/version.json` from Cloudflare Pages' build-provided `CF_PAGES_COMMIT_SHA`; local builds without it record `unknown`.
-- Go tests verify the endpoint contract and fallback; local Dockerfile builds with a synthetic SHA confirmed linker injection, and a temporary frontend build confirmed static Pages metadata. The post-merge Render probe returned `unknown`, so the runtime provider-value fallback is being separately verified; no build-hook success is treated as artifact identity.
+- Go tests verify the endpoint contract and fallback; local Dockerfile builds with a synthetic SHA confirmed linker injection, and a temporary frontend build confirmed static Pages metadata. PR #7's public Render `/version` check returned its exact merge SHA after deployment (details below). No build-hook success is treated as artifact identity.
 - The backend deploy hook passes the successful CI source SHA as Render's `ref` (manual dispatch uses the selected workflow SHA). Cloudflare Pages build branch and hook configuration are external to this repository; see [`provider-build-mechanisms.md`](provider-build-mechanisms.md).
 
 ### Final local verification
@@ -66,18 +66,34 @@ The follow-up full profile `20261206T081721Z-74174` used the isolated Docker/k6 
 
 Sampled gateway-container peaks: ramp 398.09% CPU / 41.66 MiB (23 samples); sustained 185.72% / 39.54 MiB (26); rate-limit 57.16% / 12.59 MiB (8). CPU can exceed 100% across cores. These are sampled peaks, not averages. The earlier full profile `20261206T071256Z-64940` remains above unchanged. These are distinct local observations, not a controlled comparison or production-capacity evidence.
 
-The production Dockerfile build passed with a synthetic `RENDER_GIT_COMMIT`; the extracted binary contained that exact SHA. Runtime Render identity and public credential responses remain pending until the follow-up release is deployed and `/version` matches its merged SHA.
+The PR #7 production Dockerfile build was validated with a synthetic SHA; runtime Render identity, Pages metadata, public health/readiness, and missing/invalid credential responses were subsequently verified after merge (see below).
 
 
 
-### Provider, protection, and availability findings (pre-release)
+### Provider, protection, and availability findings
 
 - Previous successful GitHub deployment-hook workflows were Render run `24612999069` (workflow source SHA `7ef7e4b7b6b708720b5db715b2c39941257c7570`) and Cloudflare Pages run `24612695740` (workflow source SHA `ca7b8eb4c59f3d55cf73584345efd86e6aba2699`). These identify workflow inputs only, not provider-built artifacts. GitHub has no corresponding deployment records; the old Render action log endpoint returned HTTP 410. Actual previously deployed backend/frontend SHAs are therefore unknown from accessible evidence.
 - Branch protection lookup for `main` returned 404 and repository rulesets were empty. Proposed lightweight policy: PR required, zero mandatory approvals, require `Backend Checks` and `Frontend Build`, block force-pushes and branch deletion. No settings were changed.
 - No schema/migration changes were added; existing startup migration behavior remains unchanged. Rollback procedures are documented in [`../../deployments/runbooks/rollback.md`](../../deployments/runbooks/rollback.md). No production write or load test was run.
 - Intermittent 503s/timeouts remain unexplained. Render/provider logs and account settings were not accessible in this verification environment; no cold-start assumption is made. [`../../deployments/runbooks/operations.md`](../../deployments/runbooks/operations.md) records the low-volume evidence collection and correlation procedure.
 - Low-volume public GETs before release first returned HTTP 503 for `/health`, `/readyz`, and `/version`. Subsequent requests returned `/health` 200 at 2026-12-06T07:47:48Z (11.25 s; `server: cloudflare`, `x-render-origin-server: Render`, `cf-cache-status: DYNAMIC`, CF-Ray `a659af468fb6eb9c-NRT`), `/version` 404 at 07:48:16Z, and `/readyz` 200 at 07:48:16Z. This confirms intermittent availability across the edge/origin path but does not identify a cause; the pre-release `/version` route could not identify the old backend artifact. No production writes or load were sent.
-- First post-merge deployment: GitHub Render hook run `47625399701` completed, and `/health` plus `/readyz` returned HTTP 200 at 2026-12-06T07:58:41Z, but `/version` returned HTTP 200 with `{"commit":"unknown"}`. The backend artifact SHA therefore remained unverified; the available evidence does not establish why Render's Docker build argument was unset. Cloudflare `/version.json` returned the expected first merge SHA `9fe368940c2c7135ae78b92f0523ab289ad0b635`, and the deployed page rendered with blank login fields. The follow-up branch now prefers Render's documented runtime `RENDER_GIT_COMMIT`; a post-fix deployment check is pending. No production credential probes or writes were sent after the unknown response.
+- First post-merge deployment: GitHub Render hook run `47625399701` completed, and `/health` plus `/readyz` returned HTTP 200 at 2026-12-06T07:58:41Z, but `/version` returned HTTP 200 with `{"commit":"unknown"}`. The backend artifact SHA therefore remained unverified; the available evidence does not establish why Render's Docker build argument was unset. Cloudflare `/version.json` returned the expected first merge SHA `9fe368940c2c7135ae78b92f0523ab289ad0b635`, and the deployed page rendered with blank login fields. PR #7 resolved the backend identity path; its deployment verification is recorded below. No production credential probes or writes were sent after the unknown response.
+### PR #7 post-merge deployment verification (2026-12-06)
+
+PR #7 source head `7cd9d2b552d3349dead388bbc1006e7f19e677cb` merged as `6ac86bec105b6427394c1a6ff2a5686b9152184d`. The final tested code fingerprint remains `5bbbe589d9806b3499c0f0b25476fe451ffbc4494b3fd9948c00294573a1bbb0`; the PR #7 and subsequent release-evidence PR changes did not alter that code fingerprint.
+
+- [PR #7](https://github.com/tonydev02/multi-tenant-API-gateway/pull/7) checks run `47629114964` passed: Backend Checks, Frontend Build, and Cloudflare Pages check. Post-merge main CI run `47629351327` passed; Render hook run `47629472469` completed.
+- At 2026-12-06 08:47 UTC, all public GET checks passed through Cloudflare to Render:
+
+| GET | Result | Duration | Request ID | CF-Ray |
+|---|---|---:|---|---|
+| `/health` | 200 | 0.323 s | `b8d573dfe61e3b759a20933f` | `a65a06239b005af8-NRT` |
+| `/readyz` | 200 | 0.511 s | `0c920fb66363fb9153f2d73e` | `a65a0624ad44db13-NRT` |
+| `/version` | 200, `{"commit":"6ac86bec105b6427394c1a6ff2a5686b9152184d"}` | 0.342 s | `cc578cc2b3419257b7a4e9b4` | `a65a06280dd7ddfe-NRT` |
+
+- Cloudflare Pages `/version.json` returned the same merge SHA. The public login page loaded with email and password inputs blank.
+- Safe missing/invalid credential GETs returned 401: consumer `whoami` reported `missing api key` / `invalid api key`; admin `tenants/current` reported `missing bearer token` / `invalid token`. No valid credentials, accounts, tenants, API keys, production writes, or load tests were used.
+- This is a low-volume point-in-time verification, not evidence of continuous availability. The intermittent 503/timeouts remain unexplained because provider logs, account settings, and database/cache dashboards were unavailable.
 
 
 ## 1. Repository and deployment audit

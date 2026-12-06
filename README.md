@@ -85,7 +85,7 @@ Backend `/version` returns only Render's deployed `RENDER_GIT_COMMIT` when avail
 - Traffic metrics are in-memory and reset on restart; fixed-window limits can admit boundary bursts.
 - No persistent metrics backend, distributed tracing exporter, alerting, or frontend end-to-end test suite.
 - Intermittent public 503/timeouts have not been attributed; provider logs/account configuration are not available in this repository.
-- No production load testing or production-capacity claim. Deployment identity and authenticated public UI flows require live provider verification.
+- No production load testing or production-capacity claim. Only low-volume read-only public health/version checks and missing/invalid credential responses have been verified; valid authenticated flows and production write workflows remain untested.
 
 ## Technical review
 
