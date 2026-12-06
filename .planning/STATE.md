@@ -24,6 +24,21 @@
 - Added a one-time retry for transient database read errors on refresh-critical tenant/admin read endpoints (`GET /api/admin/tenants/current`, `GET /api/admin/api-keys`, and consumer `GET /api/consumer/whoami`) to reduce intermittent `500` responses during refresh bursts after login.
 - Added table-driven tests for transient retry classification behavior.
 
+## Engineering verification (2026-12-05)
+- Verification is isolated in `chore/verification-portfolio-readiness`, based on refreshed `origin/main` SHA `7ef7e4b7b6b708720b5db715b2c39941257c7570`; the prior checkout, untracked files, existing environment files, and named Docker volumes are preserved.
+- Baseline Go 1.26.0 tests, vet, build, race, coverage, disposable dependency readiness, Compose validation, and a temporary-copy frontend production build passed.
+- Focused local Postgres/Redis integration checks verified two-tenant API-key isolation, tenant-registration rollback, and Redis rate-counter expiry recovery after a simulated ACL failure.
+- Final Go 1.26.0 and Go 1.25.0 tests, vet, build, race, and coverage passed: 21 test files, 38 top-level tests, 25 subtests, 59 passed, 4 opt-in skips, 0 failures; all four disposable PostgreSQL/Redis integration regressions passed separately. Statement coverage: 36.9%.
+- Final isolated k6 profile `20261205T161851Z-10161` completed with zero unexpected responses/check failures in all nine scenarios. Public probes observed intermittent timeout/503 behavior; no cause or deployed commit SHA is established. Public UAT remains pending. No public writes, public load, deployment, push, merge, or commit performed.
+
+## Release integration (2026-12-06; pre-PR snapshot)
+- Rechecked the original verification fingerprint (`0665213a15de720f2377439c219375f29ce5e4d01bdb52c3e1f6d3b0838f8eeb`) before adding release traceability; final source fingerprint is recorded in `docs/verification/engineering-verification-report.md`.
+- Added backend `/version` from the Render build commit and frontend `/version.json` from the Cloudflare Pages build commit. Local tests/builds verified the endpoint contract and both injection paths.
+- Go 1.25.0 suite: 62 pass, 4 opt-in skips, 0 failures; separate PostgreSQL/Redis regressions 4/4 pass; race, vet, build pass; coverage 37.3%. Frontend tests 2/2 and build pass.
+- New isolated local k6 full profile and smoke profile are documented with run IDs, workloads, metrics, environment, and limitations in the verification report. No schema change or production write/load was made.
+- This is a pre-PR planning snapshot. PR CI, merge, provider deployment, and post-deploy public checks are not represented by these local results.
+
+
 ## Assumptions
 - MVP prioritizes architecture clarity over feature depth.
 - Provider-native observability is sufficient for phase 06 (OpenTelemetry deferred).
@@ -35,10 +50,12 @@
 - When to introduce persistent analytics storage beyond in-process counters.
 
 ## Known blockers
-- Live cloud credentials and staging service provisioning are required to complete internet UAT.
+- Provider dashboard/build settings and provider logs are not accessible from this environment; use the public version endpoints after deployment to establish artifact identity and request provider access to investigate 503s.
+- `main` has no branch protection or repository rulesets. Apply the proposed lightweight rules only after separate approval.
 
-## Next actions
-1. Provision staging resources (Render, Neon, Upstash, Cloudflare Pages).
-2. Configure GitHub secrets for deploy workflows.
-3. Run `deployments/scripts/smoke_public.sh` against staging URL.
-4. Record live deployment evidence in Phase 06 UAT and summary docs.
+## Next actions (release checklist at this snapshot)
+1. Commit and push the reviewed branch; open a PR to `main`.
+2. Require `Backend Checks` and `Frontend Build` to pass; review the final PR diff and merge without bypassing CI.
+3. Allow the existing deployment workflows to run, then verify frontend `/version.json` and backend `/health`, `/readyz`, `/version` plus safe missing/invalid-credential GETs.
+4. If a regression appears, stop further deploy attempts and assess rollback using the deployment runbook.
+5. Correlate intermittent 503s/timeouts with Render, Cloudflare, PostgreSQL, and Redis evidence when provider logs become available; do not assume cold starts.

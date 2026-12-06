@@ -1,0 +1,10 @@
+?   	github.com/namta/multi-tenant-api-gateway/backend/cmd/server	[no test files]
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/auth	1.309s
+?   	github.com/namta/multi-tenant-api-gateway/backend/internal/config	[no test files]
+?   	github.com/namta/multi-tenant-api-gateway/backend/internal/db	[no test files]
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/http	1.325s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/metrics	1.305s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/proxy	1.310s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/ratelimit	1.304s
+?   	github.com/namta/multi-tenant-api-gateway/backend/internal/tenant	[no test files]
+go test -race: PASS

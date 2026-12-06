@@ -56,6 +56,11 @@ Admin API: `GET /api/admin/traffic/summary`
 - `GET /health`: process liveness endpoint.
 - `GET /readyz`: dependency readiness check for PostgreSQL and Redis.
 
+## Build identity
+- `GET /version` returns `{"commit":"<source SHA>"}`; local builds without metadata return `{"commit":"unknown"}`.
+- It exposes no environment variables or dependency/system details.
+- The frontend build emits `/version.json` from Cloudflare Pages' `CF_PAGES_COMMIT_SHA`; that provider-build value, not a separate GitHub hook workflow SHA, identifies the deployed Pages source.
+
 ## Operational checks
 When investigating incidents:
 1. Start from `request_id` and verify full request path.

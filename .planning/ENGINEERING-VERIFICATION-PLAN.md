@@ -1,0 +1,21 @@
+# Engineering Verification Plan
+
+## Scope and baseline
+- Verification branch: `chore/verification-portfolio-readiness`, created from refreshed `origin/main` at `7ef7e4b7b6b708720b5db715b2c39941257c7570`.
+- Preserve the original checkout and its untracked `.DS_Store` files; all edits stay in the dedicated worktree.
+- Baseline Go 1.26.0 tests, vet, build, race, coverage, Compose syntax, disposable PostgreSQL/Redis readiness, and a temporary-copy frontend build completed. Final tests, vet, build, race, coverage, and four opt-in PostgreSQL/Redis integration regressions passed on Go 1.26.0 and Go 1.25.0; the final isolated full k6 profile completed.
+
+## Work sequence
+1. Finish dependency readiness and frontend build without touching existing generated assets; record full Go test/subtest, package coverage, race, and toolchain results.
+2. Verify tenant/auth/API-key isolation using two synthetic tenants against disposable PostgreSQL/Redis; inspect proxy cancellation/timeout, request logging/metrics concurrency, and Redis counter TTL failure behavior.
+3. Reproduce confirmed defects with focused regression tests before implementing the smallest fixes. Prioritize atomic/recoverable rate-limit expiry and rejecting client-controlled tenant IDs from request telemetry.
+4. Add a reproducible local performance harness with a configurable-latency upstream. Keep high-cap throughput/latency scenarios separate from explicit 429 enforcement; use synthetic credentials and never target public services.
+5. Review CI for Go 1.25.x compatibility, race/coverage artifacts, and the opt-in performance workflow; inspect provider build semantics, bind Render deployments to the CI-tested commit, and identify Cloudflare Pages builds from provider-generated metadata.
+6. After traceability and portfolio changes, rerun the requested verification suite, record the exact final source revision/fingerprint, preserve historical measurements, and update the report.
+
+## Boundaries
+- Use disposable local PostgreSQL/Redis and synthetic credentials only; never access `.env`, production data, provider secrets, or existing Docker volumes.
+- Public production verification is limited to low-volume GET requests after the authorized release. Do not create public accounts/tenants/keys, run production load tests, or perform intrusive security probes.
+- Commit and push the reviewed branch, open a PR to `main`, and merge only after required checks pass and the final diff is reviewed.
+- Deploy only through existing hooks after merge. Do not change repository protection, provider settings, paid services, or infrastructure without separate approval.
+- Investigate intermittent availability only with available provider/application evidence; do not assume cold starts or change infrastructure speculatively.

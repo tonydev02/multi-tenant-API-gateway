@@ -1,0 +1,39 @@
+name: Local Performance Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Local disposable workload profile
+        required: true
+        type: choice
+        default: smoke
+        options:
+          - smoke
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  performance:
+    name: Disposable Local Load Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run isolated local load scenarios
+        env:
+          RESULTS_DIR: ${{ runner.temp }}/gateway-performance-results
+        run: scripts/performance/run-local.sh "${{ inputs.profile }}"
+
+      - name: Upload performance results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-performance-${{ inputs.profile }}
+          path: ${{ runner.temp }}/gateway-performance-results
+          if-no-files-found: warn
+          retention-days: 30

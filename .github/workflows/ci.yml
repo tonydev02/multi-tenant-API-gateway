@@ -10,6 +10,29 @@ jobs:
   backend:
     name: Backend Checks
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: gateway_verify
+          POSTGRES_USER: gateway_verify
+          POSTGRES_PASSWORD: verification-only-local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gateway_verify -d gateway_verify"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
     defaults:
       run:
         working-directory: backend
@@ -23,13 +46,32 @@ jobs:
           go-version: '1.25.x'
 
       - name: Test
-        run: go test ./...
+        run: go test -count=1 ./...
+      - name: Disposable database and Redis integration regressions
+        env:
+          GATEWAY_TEST_DATABASE_URL: postgres://gateway_verify:verification-only-local@localhost:5432/gateway_verify?sslmode=disable
+          GATEWAY_TEST_REDIS_ADDR: localhost:6379
+        run: go test -p 1 -count=1 ./internal/auth ./internal/http ./internal/ratelimit -run '^(TestPostgresAPIKeysRemainTenantScoped|TestRegisterTenantRollsBackWhenAdminEmailAlreadyExists|TestRedisStoreRepairsExpiryAfterPermissionFailure|TestRedisStoreCountersRemainTenantScoped)$'
+
+      - name: Race detector
+        run: go test -race -count=1 ./...
 
       - name: Vet
         run: go vet ./...
 
       - name: Build
         run: go build ./...
+      - name: Coverage
+        run: |
+          go test -count=1 -coverprofile=coverage.out ./...
+          go tool cover -func=coverage.out
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/coverage.out
+          retention-days: 30
 
   frontend:
     name: Frontend Build
@@ -50,6 +92,8 @@ jobs:
 
       - name: Install
         run: npm ci
+      - name: Test
+        run: npm test
 
       - name: Build
         run: npm run build

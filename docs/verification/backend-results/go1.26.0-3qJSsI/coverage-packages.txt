@@ -1,0 +1,9 @@
+	github.com/namta/multi-tenant-api-gateway/backend/cmd/server		coverage: 0.0% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/auth	0.318s	coverage: 22.3% of statements
+	github.com/namta/multi-tenant-api-gateway/backend/internal/config		coverage: 0.0% of statements
+	github.com/namta/multi-tenant-api-gateway/backend/internal/db		coverage: 0.0% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/http	0.357s	coverage: 47.7% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/metrics	0.310s	coverage: 100.0% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/proxy	0.342s	coverage: 76.9% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/ratelimit	0.338s	coverage: 35.4% of statements
+	github.com/namta/multi-tenant-api-gateway/backend/internal/tenant		coverage: 0.0% of statements

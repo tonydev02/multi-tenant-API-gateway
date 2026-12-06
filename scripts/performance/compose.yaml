@@ -1,0 +1,127 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gateway_perf
+      POSTGRES_USER: gateway_verify
+      POSTGRES_PASSWORD: verification-only-local
+    tmpfs:
+      - /var/lib/postgresql/data:rw,size=256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway_verify -d gateway_perf"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    tmpfs:
+      - /data:rw,size=64m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  upstream:
+    build:
+      context: ./upstream
+      dockerfile: Dockerfile
+    environment:
+      UPSTREAM_PORT: "8081"
+      UPSTREAM_DELAY: "${UPSTREAM_DELAY:-10ms}"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/healthz >/dev/null"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  gateway:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile.performance
+    environment:
+      ENVIRONMENT: development
+      PORT: "8080"
+      FRONTEND_ORIGIN: http://localhost:5173
+      JWT_SECRET: synthetic-local-performance-secret-at-least-32-bytes
+      DATABASE_URL: postgres://gateway_verify:verification-only-local@postgres:5432/gateway_perf?sslmode=disable
+      DB_MAX_OPEN_CONNS: "30"
+      DB_MAX_IDLE_CONNS: "10"
+      REDIS_ADDR: redis:6379
+      REDIS_DB: "0"
+      REDIS_TLS: "false"
+      RATE_LIMIT_REQUESTS: "1000000"
+      RATE_LIMIT_WINDOW_SECONDS: "60"
+      PROXY_TIMEOUT_SECONDS: "5"
+      PROXY_UPSTREAMS: "1:perf=http://upstream:8081,2:perf=http://upstream:8081"
+      BOOTSTRAP_ON_START: "true"
+      BOOTSTRAP_TENANT_NAME: Performance Tenant A
+      BOOTSTRAP_TENANT_SLUG: performance-tenant-a
+      BOOTSTRAP_ADMIN_EMAIL: perf-a@example.test
+      BOOTSTRAP_ADMIN_PASSWORD: synthetic-performance-password-A
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      upstream:
+        condition: service_healthy
+    ports:
+      - target: 8080
+        published: "${GATEWAY_HOST_PORT}"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/readyz >/dev/null"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  gateway-limited:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile.performance
+    environment:
+      ENVIRONMENT: development
+      PORT: "8080"
+      FRONTEND_ORIGIN: http://localhost:5173
+      JWT_SECRET: synthetic-local-performance-secret-at-least-32-bytes
+      DATABASE_URL: postgres://gateway_verify:verification-only-local@postgres:5432/gateway_perf?sslmode=disable
+      DB_MAX_OPEN_CONNS: "30"
+      DB_MAX_IDLE_CONNS: "10"
+      REDIS_ADDR: redis:6379
+      REDIS_DB: "1"
+      REDIS_TLS: "false"
+      RATE_LIMIT_REQUESTS: "5"
+      RATE_LIMIT_WINDOW_SECONDS: "60"
+      PROXY_TIMEOUT_SECONDS: "5"
+      PROXY_UPSTREAMS: "1:perf=http://upstream:8081,2:perf=http://upstream:8081"
+      BOOTSTRAP_ON_START: "false"
+      BOOTSTRAP_TENANT_NAME: Performance Tenant A
+      BOOTSTRAP_TENANT_SLUG: performance-tenant-a
+      BOOTSTRAP_ADMIN_EMAIL: perf-a@example.test
+      BOOTSTRAP_ADMIN_PASSWORD: synthetic-performance-password-A
+    depends_on:
+      gateway:
+        condition: service_healthy
+    ports:
+      - target: 8080
+        published: "${LIMITED_GATEWAY_HOST_PORT}"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/readyz >/dev/null"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  k6:
+    image: "${K6_IMAGE:-grafana/k6:0.56.0}"
+    user: "${PERF_UID}:${PERF_GID}"
+    env_file:
+      - "${PERF_K6_ENV_FILE}"
+    volumes:
+      - "${PERF_SCRIPT_DIR}:/scripts:ro"
+      - "${PERF_RESULTS_DIR}:/results"

@@ -4,6 +4,9 @@
 - `GET /health`
 - `GET /readyz` (dependency-aware readiness: DB + Redis)
 
+## Build identity
+- `GET /version` returns only the source commit SHA (`unknown` for builds without version metadata).
+
 ## Admin auth
 - `POST /api/admin/login`
 - `GET /api/admin/me` (JWT required)

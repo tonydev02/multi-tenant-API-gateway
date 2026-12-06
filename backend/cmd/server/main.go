@@ -21,6 +21,8 @@ import (
 	"github.com/namta/multi-tenant-api-gateway/backend/internal/tenant"
 )
 
+var buildCommit = "unknown"
+
 func main() {
 	cfg, err := config.Load()
 	if err != nil {
@@ -90,6 +92,7 @@ func main() {
 			ProxyTimeout:   cfg.ProxyTimeout,
 			Logger:         logger,
 			FrontendOrigin: cfg.FrontendOrigin,
+			BuildCommit:    buildCommit,
 			ReadyCheck: func(ctx context.Context) error {
 				dbPingCtx, dbCancel := context.WithTimeout(ctx, 2*time.Second)
 				defer dbCancel()

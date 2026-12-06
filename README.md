@@ -1,113 +1,94 @@
-# Multi-Tenant API Gateway SaaS
+# Multi-Tenant API Gateway
 
-Production-style API gateway MVP built to demonstrate why Go is a strong fit for concurrent, network-heavy backend systems.
+A portfolio MVP exploring Go for concurrent, network-heavy services and explicit multi-tenant isolation. Not enterprise-grade or production-proven.
 
-## What Is Implemented (Through Phase 06)
-- Backend: Go (`net/http`) REST service
-- Frontend: React + TypeScript admin dashboard
-- Data: PostgreSQL + Redis
-- Local infra: Docker Compose
-- Deployment assets: Dockerized backend, internet deployment runbooks, CI/CD workflows
+**Public demo:** [multi-tenant-api-gateway.pages.dev](https://multi-tenant-api-gateway.pages.dev/)
 
-## Key capabilities
-### Admin
-- Register tenant + admin user
-- Login with JWT
-- View/update current tenant
-- Create/list/revoke API keys
-- View tenant-scoped traffic summary
+## Architecture
 
-### Consumer
-- Authenticate with `X-API-Key`
-- Resolve tenant identity (`/api/consumer/whoami`)
-- Proxy requests to tenant-scoped upstreams (`/api/consumer/proxy/...`)
+```mermaid
+flowchart LR
+  Admin[React admin UI] -->|JWT| Gateway[Go API gateway]
+  Consumer[API consumers] -->|API key| Gateway
+  Gateway -->|tenant-scoped records| PostgreSQL[(PostgreSQL)]
+  Gateway -->|tenant-aware counters| Redis[(Redis)]
+  Gateway -->|authorized proxy routes| Upstream[Configured upstreams]
+```
 
-### Ops
-- Liveness endpoint: `GET /health`
-- Readiness endpoint: `GET /readyz` (DB + Redis dependency checks)
-- Structured JSON request logging with `request_id`
+## Capabilities
 
-## Multi-Tenancy Guarantees
-- Tenant context is inferred from JWT claims (admin) or API key lookup (consumer).
-- Client-supplied tenant identifiers are not trusted for routing or data access.
-- Rate limiting keys are tenant-aware.
-- Proxy upstream resolution is tenant + service scoped.
-- Traffic summary is tenant-scoped from auth context.
+- Tenant registration and admin JWT authentication.
+- Tenant-scoped API key creation, listing, authentication, and revocation.
+- Redis-backed tenant-aware fixed-window rate limiting.
+- Per-tenant upstream proxying, request IDs, structured logs, and in-memory traffic summaries.
+- Separate liveness (`/health`) and PostgreSQL/Redis readiness (`/readyz`) checks.
+- Build identity via backend `/version` and frontend `/version.json`.
 
-## Repository Layout
-- `backend/` Go API service
-- `frontend/` React admin dashboard
-- `docs/` architecture and API docs
-- `deployments/` env templates, rollout scripts, runbooks
-- `.github/workflows/` CI and deploy trigger workflows
-- `.planning/` phase plans, UAT, and status tracking
+## Tenant isolation and security
 
-## Prerequisites
-- Go `1.25+`
-- Node.js `20+`
-- npm `10+`
-- Docker + Docker Compose
+- Tenant identity comes from validated JWT claims or API-key records; request-supplied tenant IDs are not trusted.
+- API-key list/revoke queries are tenant-scoped; cross-tenant revocation is covered by PostgreSQL integration tests.
+- Rate-limit keys include tenant, normalized route, and window; upstream routing is resolved from trusted tenant configuration.
+- Rejected unauthenticated requests cannot attribute traffic to a client-selected tenant.
+- Secrets belong in environment variables/provider secret stores. Local and performance tests use synthetic credentials.
 
-## Quickstart (Local)
+## Technology
+
+Go `net/http`, PostgreSQL, Redis, React, TypeScript, Vite, Docker Compose, GitHub Actions; deployment hooks target Render and Cloudflare Pages (with Neon and Upstash in the documented topology).
+
+## Local development
+
+Prerequisites: Go 1.25+, Node.js 20+, npm, Docker and Docker Compose.
+
 ```bash
-cp .env.example .env
+cp .env.example .env       # use local-only values; never production secrets
 set -a; source .env; set +a
 make compose-up
 make backend-run
 ```
 
 In another terminal:
+
 ```bash
 make frontend-install
 cd frontend && npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open `http://localhost:5173`. `make backend-test`, `make backend-vet`, `make backend-build`, `make frontend-build`, and `make compose-config` run the focused local checks. PostgreSQL/Redis integration test setup is documented in the [verification report](docs/verification/engineering-verification-report.md).
 
-## Internet Deployment (Phase 06)
-Provider path: `Render + Neon + Upstash + Cloudflare Pages`.
+## Verification and local performance
 
-Use:
-- `deployments/README.md`
-- `deployments/env/*.env.example`
-- `deployments/scripts/smoke_public.sh`
-- `deployments/runbooks/operations.md`
-- `deployments/runbooks/rollback.md`
+CI runs Go tests, PostgreSQL/Redis integration regressions, the race detector, vet, build, statement coverage, frontend tests, and the frontend build. The detailed [engineering verification report](docs/verification/engineering-verification-report.md) records test counts, caveats, historical runs, and reproduction details.
 
-## Demo
-https://multi-tenant-api-gateway.pages.dev/
+Run the isolated k6 harness locally:
 
-## Verification Commands
 ```bash
-make backend-test
-make backend-vet
-make backend-build
-make frontend-build
-make compose-config
+scripts/performance/run-local.sh smoke
+scripts/performance/run-local.sh full
 ```
 
-## CI/CD Workflows
-- `.github/workflows/ci.yml`
-- `.github/workflows/deploy-backend-render.yml`
-- `.github/workflows/deploy-frontend-cloudflare.yml`
+The full k6 profile (`20261206T071256Z-64940`) ran in an isolated local Docker network on Darwin arm64, Docker Desktop (8 CPUs, about 7.65 GiB), with k6 0.56.0.
 
-Required repository secrets:
-- `RENDER_DEPLOY_HOOK_URL`
-- `CLOUDFLARE_PAGES_DEPLOY_HOOK_URL`
+| Scenario | Workload | Requests/s | p95 | p99 | Unexpected responses |
+|---|---|---:|---:|---:|---:|
+| Ramp | 0→50 VUs, 50s | 1,224 | 45.31 ms | 73.74 ms | 0 |
+| Sustained | 20 VUs, 60s | 3,207 | 17.84 ms | 30.67 ms | 0 |
 
-## Config Highlights
-- `ENVIRONMENT` (`development`, `staging`, `production`)
-- `JWT_SECRET` (required, min 32 chars)
-- `FRONTEND_ORIGIN`
-- `DATABASE_URL`
-- `REDIS_ADDR`, `REDIS_USERNAME`, `REDIS_PASSWORD`, `REDIS_DB`, `REDIS_TLS`
-- `RATE_LIMIT_REQUESTS`, `RATE_LIMIT_WINDOW_SECONDS`
-- `PROXY_TIMEOUT_SECONDS`, `PROXY_UPSTREAMS`
+These are isolated local measurements, not production capacity. The report records the complete profile, historical runs, and methodology.
 
-## Architecture and API Docs
-- `docs/architecture.md`
-- `docs/api-overview.md`
-- `docs/request-flow.md`
-- `docs/config-reference.md`
-- `docs/security-model.md`
-- `docs/observability.md`
+## Deployment identity
+
+The Render Docker build embeds the provider build commit in `GET /version`; a local build without metadata returns `unknown`. Cloudflare Pages' build emits `/version.json` from `CF_PAGES_COMMIT_SHA`. Provider-built metadata—not the GitHub workflow hook SHA—is the deployed artifact identity. Provider project settings remain external configuration; see the [deployment guide](deployments/README.md).
+
+## Known limitations
+
+- Traffic metrics are in-memory and reset on restart; fixed-window limits can admit boundary bursts.
+- No persistent metrics backend, distributed tracing exporter, alerting, or frontend end-to-end test suite.
+- Intermittent public 503/timeouts have not been attributed; provider logs/account configuration are not available in this repository.
+- No production load testing or production-capacity claim. Deployment identity and authenticated public UI flows require live provider verification.
+
+## Technical review
+
+- [Architecture](docs/architecture.md) · [Request flow](docs/request-flow.md) · [API overview](docs/api-overview.md)
+- [Security model](docs/security-model.md) · [Configuration](docs/config-reference.md) · [Observability](docs/observability.md)
+- [Engineering verification evidence](docs/verification/engineering-verification-report.md)

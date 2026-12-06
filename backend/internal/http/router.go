@@ -27,6 +27,7 @@ type Dependencies struct {
 	ProxyTimeout   time.Duration
 	Logger         *slog.Logger
 	FrontendOrigin string
+	BuildCommit    string
 	ReadyCheck     func(context.Context) error
 }
 
@@ -46,6 +47,7 @@ func NewRouter(deps Dependencies) http.Handler {
 	)
 
 	mux.HandleFunc("GET /health", healthHandler)
+	mux.HandleFunc("GET /version", versionHandler(deps.BuildCommit))
 	mux.Handle("GET /readyz", readyHandler(deps.ReadyCheck))
 	mux.HandleFunc("POST /api/admin/login", loginHandler(deps.AuthStore, deps.JWTManager))
 	mux.HandleFunc("POST /api/admin/tenants/register", registerTenantHandler(deps.AuthStore))

@@ -1,0 +1,84 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 45s max duration (incl. graceful stop):
+              * workload: 10 looping VUs for 15s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 852 complete and 0 interrupted iterations
+workload   [   7% ] 10 VUs  01.0s/15s
+
+running (02.0s), 10/10 VUs, 1722 complete and 0 interrupted iterations
+workload   [  13% ] 10 VUs  02.0s/15s
+
+running (03.0s), 10/10 VUs, 2562 complete and 0 interrupted iterations
+workload   [  20% ] 10 VUs  03.0s/15s
+
+running (04.0s), 10/10 VUs, 3421 complete and 0 interrupted iterations
+workload   [  27% ] 10 VUs  04.0s/15s
+
+running (05.0s), 10/10 VUs, 4232 complete and 0 interrupted iterations
+workload   [  33% ] 10 VUs  05.0s/15s
+
+running (06.0s), 10/10 VUs, 5011 complete and 0 interrupted iterations
+workload   [  40% ] 10 VUs  06.0s/15s
+
+running (07.0s), 10/10 VUs, 5813 complete and 0 interrupted iterations
+workload   [  47% ] 10 VUs  07.0s/15s
+
+running (08.0s), 10/10 VUs, 6653 complete and 0 interrupted iterations
+workload   [  53% ] 10 VUs  08.0s/15s
+
+running (09.0s), 10/10 VUs, 7483 complete and 0 interrupted iterations
+workload   [  60% ] 10 VUs  09.0s/15s
+
+running (10.0s), 10/10 VUs, 8313 complete and 0 interrupted iterations
+workload   [  67% ] 10 VUs  10.0s/15s
+
+running (11.0s), 10/10 VUs, 9125 complete and 0 interrupted iterations
+workload   [  73% ] 10 VUs  11.0s/15s
+
+running (12.0s), 10/10 VUs, 9994 complete and 0 interrupted iterations
+workload   [  80% ] 10 VUs  12.0s/15s
+
+running (13.0s), 10/10 VUs, 10844 complete and 0 interrupted iterations
+workload   [  87% ] 10 VUs  13.0s/15s
+
+running (14.0s), 10/10 VUs, 11684 complete and 0 interrupted iterations
+workload   [  93% ] 10 VUs  14.0s/15s
+
+running (15.0s), 10/10 VUs, 12535 complete and 0 interrupted iterations
+workload   [ 100% ] 10 VUs  15.0s/15s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 12555 out of 12555
+     data_received..................: 1.9 MB  125 kB/s
+     data_sent......................: 1.0 MB  69 kB/s
+     http_req_blocked...............: avg=5.09µs  min=666ns   med=2.54µs  max=1.77ms   p(90)=6.25µs  p(95)=8.62µs   p(99)=16.6µs  
+     http_req_connecting............: avg=175ns   min=0s      med=0s      max=670.75µs p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_duration..............: avg=11.8ms  min=10.1ms  med=11.61ms max=28.4ms   p(90)=12.79ms p(95)=13.28ms  p(99)=19.23ms 
+       { expected_response:true }...: avg=11.8ms  min=10.1ms  med=11.61ms max=28.4ms   p(90)=12.79ms p(95)=13.28ms  p(99)=19.23ms 
+     http_req_failed................: 0.00%   0 out of 12555
+     http_req_receiving.............: avg=53.25µs min=5.7µs   med=29.04µs max=13.35ms  p(90)=91.96µs p(95)=119.16µs p(99)=399.55µs
+     http_req_sending...............: avg=12.92µs min=1.87µs  med=7.37µs  max=6.6ms    p(90)=18.62µs p(95)=23.95µs  p(99)=75.63µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_waiting...............: avg=11.74ms min=10.08ms med=11.55ms max=27.48ms  p(90)=12.71ms p(95)=13.2ms   p(99)=19.05ms 
+     http_reqs......................: 12555   836.476558/s
+     iteration_duration.............: avg=11.93ms min=10.13ms med=11.73ms max=28.66ms  p(90)=12.97ms p(95)=13.46ms  p(99)=19.4ms  
+     iterations.....................: 12555   836.476558/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 10      min=10             max=10
+     vus_max........................: 10      min=10             max=10
+
+
+running (15.0s), 00/10 VUs, 12555 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 10 VUs  15s
