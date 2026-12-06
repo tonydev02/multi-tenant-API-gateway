@@ -1,0 +1,677 @@
+ Image gateway-perf-1796544914-73710-upstream Building 
+ Image gateway-perf-1796544914-73710-gateway Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.22kB done
+#1 DONE 0.0s
+
+#2 [gateway internal] load build definition from Dockerfile.performance
+#2 transferring dockerfile: 399B 0.0s done
+#2 DONE 0.0s
+
+#3 [upstream internal] load build definition from Dockerfile
+#3 transferring dockerfile: 327B 0.0s done
+#3 DONE 0.0s
+
+#4 [gateway internal] load metadata for docker.io/library/golang:1.25.0-alpine
+#4 DONE 1.4s
+
+#5 [gateway internal] load metadata for docker.io/library/alpine:3.21
+#5 DONE 1.4s
+
+#6 [upstream internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [gateway internal] load .dockerignore
+#7 transferring context: 83B done
+#7 DONE 0.0s
+
+#8 [gateway builder 1/4] FROM docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440
+#8 resolve docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440 0.0s done
+#8 DONE 0.0s
+
+#9 [gateway stage-1 1/2] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#9 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.0s done
+#9 DONE 0.0s
+
+#10 [upstream internal] load build context
+#10 transferring context: 1.19kB done
+#10 DONE 0.0s
+
+#11 [upstream builder 3/4] COPY main.go ./
+#11 CACHED
+
+#12 [upstream builder 4/4] RUN CGO_ENABLED=0 GO111MODULE=off go build -trimpath -o /out/upstream main.go
+#12 CACHED
+
+#13 [upstream stage-1 2/2] COPY --from=builder /out/upstream /usr/local/bin/upstream
+#13 CACHED
+
+#14 [gateway internal] load build context
+#14 transferring context: 75.29kB 0.0s done
+#14 DONE 0.0s
+
+#15 [gateway builder 3/6] COPY go.mod go.sum ./
+#15 CACHED
+
+#16 [gateway builder 2/4] WORKDIR /src
+#16 CACHED
+
+#17 [gateway builder 4/6] RUN go mod download
+#17 CACHED
+
+#18 [gateway builder 5/6] COPY . .
+#18 DONE 0.0s
+
+#19 [upstream] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:c993b23ac43ce32fa1e5f7d699bc5c90d6d58f69302002a08202e725a8fd2f72 0.0s done
+#19 exporting config sha256:bacbf41f8049e00eb9521ab46631fb74c69060413ce4c67d289ad5ea4f1ef438 done
+#19 exporting attestation manifest sha256:a6d734b6a85671d7555c319eeb165c79d35d799e1ae21a03bb22b0ece9c6d05f
+#19 exporting attestation manifest sha256:a6d734b6a85671d7555c319eeb165c79d35d799e1ae21a03bb22b0ece9c6d05f 0.0s done
+#19 exporting manifest list sha256:02f874a9e265f6eb954e835839a2dc4e3a9f67d4fc8adb463fe11f8a16eff5ae done
+#19 naming to docker.io/library/gateway-perf-1796544914-73710-upstream:latest done
+#19 unpacking to docker.io/library/gateway-perf-1796544914-73710-upstream:latest done
+#19 DONE 0.1s
+
+#20 [upstream] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [gateway builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/gateway ./cmd/server
+#21 DONE 9.3s
+
+#22 [gateway stage-1 2/3] RUN apk add --no-cache ca-certificates
+#22 CACHED
+
+#23 [gateway stage-1 3/3] COPY --from=builder /out/gateway /usr/local/bin/gateway
+#23 DONE 0.1s
+
+#24 [gateway] exporting to image
+#24 exporting layers
+#24 exporting layers 0.4s done
+#24 exporting manifest sha256:bcf7335ebb5bfa556d23adbf3e9dd7d167db675439103b6dbf1635117fcaf5d7 0.0s done
+#24 exporting config sha256:001e5133430f06eeb4dedd630c8c78ceab6a219ff669b3609b9d33081ce5e986 done
+#24 exporting attestation manifest sha256:aa2bee3ad40dabbe5e333ae9ed4e0562a7e785fe137bd27084ebbf7015084b44 done
+#24 exporting manifest list sha256:0c26c5dbfa60b204b1b91e3ffc9a4731288f5c63947a95657c64c731fe1e5c8a done
+#24 naming to docker.io/library/gateway-perf-1796544914-73710-gateway:latest done
+#24 unpacking to docker.io/library/gateway-perf-1796544914-73710-gateway:latest 0.1s done
+#24 DONE 0.5s
+
+#25 [gateway] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image gateway-perf-1796544914-73710-upstream Built 
+ Image gateway-perf-1796544914-73710-gateway Built 
+ Network gateway-perf-1796544914-73710_default Creating 
+ Network gateway-perf-1796544914-73710_default Creating 
+ Network gateway-perf-1796544914-73710_default Created 
+ Network gateway-perf-1796544914-73710_default Created 
+ Container gateway-perf-1796544914-73710-redis-1 Creating 
+ Container gateway-perf-1796544914-73710-upstream-1 Creating 
+ Container gateway-perf-1796544914-73710-postgres-1 Creating 
+ Container gateway-perf-1796544914-73710-upstream-1 Created 
+ Container gateway-perf-1796544914-73710-redis-1 Created 
+ Container gateway-perf-1796544914-73710-postgres-1 Created 
+ Container gateway-perf-1796544914-73710-gateway-1 Creating 
+ Container gateway-perf-1796544914-73710-gateway-1 Created 
+ Container gateway-perf-1796544914-73710-postgres-1 Starting 
+ Container gateway-perf-1796544914-73710-redis-1 Starting 
+ Container gateway-perf-1796544914-73710-upstream-1 Starting 
+ Container gateway-perf-1796544914-73710-upstream-1 Started 
+ Container gateway-perf-1796544914-73710-redis-1 Started 
+ Container gateway-perf-1796544914-73710-postgres-1 Started 
+ Container gateway-perf-1796544914-73710-upstream-1 Waiting 
+ Container gateway-perf-1796544914-73710-postgres-1 Waiting 
+ Container gateway-perf-1796544914-73710-redis-1 Waiting 
+ Container gateway-perf-1796544914-73710-upstream-1 Healthy 
+ Container gateway-perf-1796544914-73710-redis-1 Healthy 
+ Container gateway-perf-1796544914-73710-postgres-1 Healthy 
+ Container gateway-perf-1796544914-73710-gateway-1 Starting 
+ Container gateway-perf-1796544914-73710-gateway-1 Started 
+ Image gateway-perf-1796544914-73710-upstream Building 
+ Image gateway-perf-1796544914-73710-gateway Building 
+ Image gateway-perf-1796544914-73710-gateway-limited Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.79kB done
+#1 DONE 0.0s
+
+#2 [upstream internal] load build definition from Dockerfile
+#2 transferring dockerfile: 327B done
+#2 DONE 0.0s
+
+#3 [gateway-limited internal] load build definition from Dockerfile.performance
+#3 transferring dockerfile: 399B done
+#3 DONE 0.0s
+
+#4 [gateway internal] load metadata for docker.io/library/alpine:3.21
+#4 DONE 0.4s
+
+#5 [gateway internal] load metadata for docker.io/library/golang:1.25.0-alpine
+#5 DONE 0.4s
+
+#6 [upstream internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [gateway-limited internal] load .dockerignore
+#7 transferring context: 83B done
+#7 DONE 0.0s
+
+#8 [gateway-limited builder 1/4] FROM docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440
+#8 resolve docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440 0.0s done
+#8 DONE 0.0s
+
+#9 [upstream stage-1 1/2] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#9 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.0s done
+#9 DONE 0.0s
+
+#10 [upstream internal] load build context
+#10 transferring context: 29B done
+#10 DONE 0.0s
+
+#11 [gateway-limited internal] load build context
+#11 transferring context: 2.55kB done
+#11 DONE 0.0s
+
+#12 [upstream builder 3/4] COPY main.go ./
+#12 CACHED
+
+#13 [upstream builder 4/4] RUN CGO_ENABLED=0 GO111MODULE=off go build -trimpath -o /out/upstream main.go
+#13 CACHED
+
+#14 [upstream stage-1 2/2] COPY --from=builder /out/upstream /usr/local/bin/upstream
+#14 CACHED
+
+#15 [gateway builder 3/6] COPY go.mod go.sum ./
+#15 CACHED
+
+#16 [gateway builder 4/6] RUN go mod download
+#16 CACHED
+
+#17 [gateway stage-1 2/3] RUN apk add --no-cache ca-certificates
+#17 CACHED
+
+#18 [gateway builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/gateway ./cmd/server
+#18 CACHED
+
+#19 [gateway builder 2/4] WORKDIR /src
+#19 CACHED
+
+#20 [gateway builder 5/6] COPY . .
+#20 CACHED
+
+#21 [gateway stage-1 3/3] COPY --from=builder /out/gateway /usr/local/bin/gateway
+#21 CACHED
+
+#22 [gateway] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:bcf7335ebb5bfa556d23adbf3e9dd7d167db675439103b6dbf1635117fcaf5d7 done
+#22 exporting config sha256:001e5133430f06eeb4dedd630c8c78ceab6a219ff669b3609b9d33081ce5e986 done
+#22 exporting attestation manifest sha256:fb38ca81a29bcbe14afdafaa3b24a9f865ad2963ec1659c406e34ac413d82bf8
+#22 exporting attestation manifest sha256:fb38ca81a29bcbe14afdafaa3b24a9f865ad2963ec1659c406e34ac413d82bf8 0.0s done
+#22 exporting manifest list sha256:e9e3aaf7966d06519d4d668966cbd8d78736b0ef1a76496f7d9ada2827996b17 0.0s done
+#22 naming to docker.io/library/gateway-perf-1796544914-73710-gateway:latest done
+#22 unpacking to docker.io/library/gateway-perf-1796544914-73710-gateway:latest done
+#22 DONE 0.1s
+
+#23 [upstream] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:c993b23ac43ce32fa1e5f7d699bc5c90d6d58f69302002a08202e725a8fd2f72 done
+#23 exporting config sha256:bacbf41f8049e00eb9521ab46631fb74c69060413ce4c67d289ad5ea4f1ef438 done
+#23 exporting attestation manifest sha256:cf07f60093db9e7bb3efd50f0dc042d1d76e4653a1f1d0cde788aa3b6b6c5240 0.0s done
+#23 exporting manifest list sha256:aa909937f57070979290ca9ed461383c8b074036a3a1bee102d58ec86a3e758d 0.0s done
+#23 naming to docker.io/library/gateway-perf-1796544914-73710-upstream:latest done
+#23 unpacking to docker.io/library/gateway-perf-1796544914-73710-upstream:latest done
+#23 DONE 0.1s
+
+#24 [gateway-limited] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:7e094a79c762fc4b1fee9f064e52cf2ac85c5d9fbe6d0568a1f9c191b9505eb2 0.0s done
+#24 exporting config sha256:7e495b384281c165af90a48d810a8c74dfc858e3dc46f9b940276b2057045a9c 0.0s done
+#24 exporting attestation manifest sha256:4c0f7f399743293247fe7b1f3f650165210866e795956689ba63f17ac5888f12 0.0s done
+#24 exporting manifest list sha256:46b4cb9728949696036aafc906d25742aae38d0063b54ad2bfa2306b32bdd6c6 done
+#24 naming to docker.io/library/gateway-perf-1796544914-73710-gateway-limited:latest done
+#24 unpacking to docker.io/library/gateway-perf-1796544914-73710-gateway-limited:latest done
+#24 DONE 0.1s
+
+#25 [upstream] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#26 [gateway] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [gateway-limited] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image gateway-perf-1796544914-73710-upstream Built 
+ Image gateway-perf-1796544914-73710-gateway Built 
+ Image gateway-perf-1796544914-73710-gateway-limited Built 
+ Container gateway-perf-1796544914-73710-postgres-1 Running 
+ Container gateway-perf-1796544914-73710-redis-1 Running 
+ Container gateway-perf-1796544914-73710-upstream-1 Running 
+ Container gateway-perf-1796544914-73710-gateway-1 Running 
+ Container gateway-perf-1796544914-73710-gateway-limited-1 Creating 
+ Container gateway-perf-1796544914-73710-gateway-limited-1 Created 
+ Container gateway-perf-1796544914-73710-upstream-1 Waiting 
+ Container gateway-perf-1796544914-73710-postgres-1 Waiting 
+ Container gateway-perf-1796544914-73710-redis-1 Waiting 
+ Container gateway-perf-1796544914-73710-postgres-1 Healthy 
+ Container gateway-perf-1796544914-73710-upstream-1 Healthy 
+ Container gateway-perf-1796544914-73710-redis-1 Healthy 
+ Container gateway-perf-1796544914-73710-gateway-1 Waiting 
+ Container gateway-perf-1796544914-73710-gateway-1 Healthy 
+ Container gateway-perf-1796544914-73710-gateway-limited-1 Starting 
+ Container gateway-perf-1796544914-73710-gateway-limited-1 Started 
+ Container gateway-perf-1796544914-73710-k6-run-75606947f474 Creating 
+ Container gateway-perf-1796544914-73710-k6-run-75606947f474 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 34s max duration (incl. graceful stop):
+              * workload: 2 looping VUs for 4s (gracefulStop: 30s)
+
+
+running (01.0s), 2/2 VUs, 172 complete and 0 interrupted iterations
+workload   [  25% ] 2 VUs  1.0s/4s
+
+running (02.0s), 2/2 VUs, 348 complete and 0 interrupted iterations
+workload   [  50% ] 2 VUs  2.0s/4s
+
+running (03.0s), 2/2 VUs, 520 complete and 0 interrupted iterations
+workload   [  75% ] 2 VUs  3.0s/4s
+
+running (04.0s), 2/2 VUs, 692 complete and 0 interrupted iterations
+workload   [ 100% ] 2 VUs  4.0s/4s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 698 out of 698
+     data_received..................: 104 kB  26 kB/s
+     data_sent......................: 58 kB   14 kB/s
+     http_req_blocked...............: avg=12.36µs min=1µs     med=3.58µs  max=2.81ms  p(90)=7.78µs  p(95)=10.35µs  p(99)=23.15µs 
+     http_req_connecting............: avg=652ns   min=0s      med=0s      max=290.7µs p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_duration..............: avg=11.29ms min=10.2ms  med=11.21ms max=22.01ms p(90)=12ms    p(95)=12.29ms  p(99)=13.72ms 
+       { expected_response:true }...: avg=11.29ms min=10.2ms  med=11.21ms max=22.01ms p(90)=12ms    p(95)=12.29ms  p(99)=13.72ms 
+     http_req_failed................: 0.00%   0 out of 698
+     http_req_receiving.............: avg=71.02µs min=8.91µs  med=52.39µs max=2.4ms   p(90)=125.2µs p(95)=138.69µs p(99)=231.91µs
+     http_req_sending...............: avg=16.54µs min=2.87µs  med=10.62µs max=919.7µs p(90)=24.77µs p(95)=32.12µs  p(99)=96.1µs  
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_waiting...............: avg=11.21ms min=10.17ms med=11.13ms max=21.87ms p(90)=11.88ms p(95)=12.16ms  p(99)=13.6ms  
+     http_reqs......................: 698     173.938104/s
+     iteration_duration.............: avg=11.47ms min=10.25ms med=11.35ms max=22.32ms p(90)=12.27ms p(95)=12.61ms  p(99)=15.05ms 
+     iterations.....................: 698     173.938104/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 2       min=2          max=2
+     vus_max........................: 2       min=2          max=2
+
+
+running (04.0s), 0/2 VUs, 698 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 2 VUs  4s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-01-direct.json and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-01-direct.log
+ Container gateway-perf-1796544914-73710-k6-run-9cb91b0234b5 Creating 
+ Container gateway-perf-1796544914-73710-k6-run-9cb91b0234b5 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 34s max duration (incl. graceful stop):
+              * workload: 2 looping VUs for 4s (gracefulStop: 30s)
+
+
+running (01.0s), 2/2 VUs, 166 complete and 0 interrupted iterations
+workload   [  25% ] 2 VUs  1.0s/4s
+
+running (02.0s), 2/2 VUs, 336 complete and 0 interrupted iterations
+workload   [  50% ] 2 VUs  2.0s/4s
+
+running (03.0s), 2/2 VUs, 502 complete and 0 interrupted iterations
+workload   [  75% ] 2 VUs  3.0s/4s
+
+running (04.0s), 2/2 VUs, 668 complete and 0 interrupted iterations
+workload   [ 100% ] 2 VUs  4s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 670 out of 670
+     data_received..................: 127 kB  32 kB/s
+     data_sent......................: 120 kB  30 kB/s
+     http_req_blocked...............: avg=8.02µs  min=834ns   med=2.5µs   max=1.91ms   p(90)=3.66µs  p(95)=4.6µs   p(99)=49.01µs 
+     http_req_connecting............: avg=747ns   min=0s      med=0s      max=303.25µs p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=11.84ms min=10.7ms  med=11.8ms  max=20.96ms  p(90)=12.38ms p(95)=12.53ms p(99)=12.99ms 
+       { expected_response:true }...: avg=11.84ms min=10.7ms  med=11.8ms  max=20.96ms  p(90)=12.38ms p(95)=12.53ms p(99)=12.99ms 
+     http_req_failed................: 0.00%   0 out of 670
+     http_req_receiving.............: avg=42.34µs min=8.58µs  med=35.39µs max=442µs    p(90)=70.07µs p(95)=82.05µs p(99)=150.77µs
+     http_req_sending...............: avg=11.7µs  min=3.12µs  med=8.25µs  max=1.92ms   p(90)=11.34µs p(95)=14.01µs p(99)=36.82µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=11.78ms min=10.67ms med=11.76ms max=20.79ms  p(90)=12.34ms p(95)=12.46ms p(99)=12.92ms 
+     http_reqs......................: 670     167.280738/s
+     iteration_duration.............: avg=11.94ms min=10.75ms med=11.89ms max=22.02ms  p(90)=12.52ms p(95)=12.65ms p(99)=13.12ms 
+     iterations.....................: 670     167.280738/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 2       min=2          max=2
+     vus_max........................: 2       min=2          max=2
+
+
+running (04.0s), 0/2 VUs, 670 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 2 VUs  4s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-02-proxy.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-02-proxy.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-02-proxy-gateway.csv
+ Container gateway-perf-1796544914-73710-k6-run-6a03b9b81c4f Creating 
+ Container gateway-perf-1796544914-73710-k6-run-6a03b9b81c4f Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 34s max duration (incl. graceful stop):
+              * workload: 2 looping VUs for 4s (gracefulStop: 30s)
+
+
+running (01.0s), 2/2 VUs, 511 complete and 0 interrupted iterations
+workload   [  25% ] 2 VUs  1.0s/4s
+
+running (02.0s), 2/2 VUs, 2128 complete and 0 interrupted iterations
+workload   [  50% ] 2 VUs  2.0s/4s
+
+running (03.0s), 2/2 VUs, 3308 complete and 0 interrupted iterations
+workload   [  75% ] 2 VUs  3.0s/4s
+
+running (04.0s), 2/2 VUs, 5202 complete and 0 interrupted iterations
+workload   [ 100% ] 2 VUs  4.0s/4s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 5212 out of 5212
+     data_received..................: 1.2 MB  310 kB/s
+     data_sent......................: 886 kB  221 kB/s
+     http_req_blocked...............: avg=3.27µs  min=709ns    med=1.45µs   max=1.66ms   p(90)=4.37µs  p(95)=6.08µs   p(99)=12.84µs 
+     http_req_connecting............: avg=152ns   min=0s       med=0s       max=560.2µs  p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_duration..............: avg=1.41ms  min=450.04µs med=831.85µs max=142.32ms p(90)=2.14ms  p(95)=3.2ms    p(99)=9.26ms  
+       { expected_response:true }...: avg=1.41ms  min=450.04µs med=831.85µs max=142.32ms p(90)=2.14ms  p(95)=3.2ms    p(99)=9.26ms  
+     http_req_failed................: 0.00%   0 out of 5212
+     http_req_receiving.............: avg=53.07µs min=5.83µs   med=20.16µs  max=47.42ms  p(90)=82.41µs p(95)=115.37µs p(99)=295.68µs
+     http_req_sending...............: avg=8.99µs  min=2.04µs   med=4.12µs   max=2.25ms   p(90)=14.37µs p(95)=20.95µs  p(99)=58.86µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s       max=0s       p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_waiting...............: avg=1.35ms  min=436.83µs med=796.47µs max=142.23ms p(90)=2.04ms  p(95)=3.02ms   p(99)=8.91ms  
+     http_reqs......................: 5212    1302.106036/s
+     iteration_duration.............: avg=1.52ms  min=480.79µs med=891µs    max=142.52ms p(90)=2.34ms  p(95)=3.48ms   p(99)=10.05ms 
+     iterations.....................: 5212    1302.106036/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 2       min=2            max=2
+     vus_max........................: 2       min=2            max=2
+
+
+running (04.0s), 0/2 VUs, 5212 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 2 VUs  4s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-03-consumer.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-03-consumer.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-03-consumer-gateway.csv
+ Container gateway-perf-1796544914-73710-k6-run-cedd502e367c Creating 
+ Container gateway-perf-1796544914-73710-k6-run-cedd502e367c Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 34s max duration (incl. graceful stop):
+              * workload: 4 looping VUs for 4s (gracefulStop: 30s)
+
+
+running (01.0s), 4/4 VUs, 2504 complete and 0 interrupted iterations
+workload   [  25% ] 4 VUs  1.0s/4s
+
+running (02.0s), 4/4 VUs, 7185 complete and 0 interrupted iterations
+workload   [  50% ] 4 VUs  2.0s/4s
+
+running (03.0s), 4/4 VUs, 11053 complete and 0 interrupted iterations
+workload   [  75% ] 4 VUs  3.0s/4s
+
+running (04.0s), 4/4 VUs, 15804 complete and 0 interrupted iterations
+workload   [ 100% ] 4 VUs  4.0s/4s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 15840 out of 15840
+     data_received..................: 3.8 MB  954 kB/s
+     data_sent......................: 2.7 MB  673 kB/s
+     http_req_blocked...............: avg=2.88µs   min=625ns    med=1µs      max=5.5ms    p(90)=2.04µs  p(95)=3.41µs  p(99)=8.01µs  
+     http_req_connecting............: avg=93ns     min=0s       med=0s       max=545.66µs p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=950.78µs min=301.41µs med=758.95µs max=21.04ms  p(90)=1.31ms  p(95)=1.87ms  p(99)=4.3ms   
+       { expected_response:true }...: avg=950.78µs min=301.41µs med=758.95µs max=21.04ms  p(90)=1.31ms  p(95)=1.87ms  p(99)=4.3ms   
+     http_req_failed................: 0.00%   0 out of 15840
+     http_req_receiving.............: avg=25.91µs  min=5.04µs   med=13.16µs  max=5.45ms   p(90)=54.25µs p(95)=75.12µs p(99)=167.02µs
+     http_req_sending...............: avg=6.09µs   min=1.79µs   med=2.79µs   max=2.02ms   p(90)=6.08µs  p(95)=11.37µs p(99)=40.67µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=918.77µs min=282.41µs med=734.95µs max=20.79ms  p(90)=1.26ms  p(95)=1.78ms  p(99)=4.18ms  
+     http_reqs......................: 15840   3958.810787/s
+     iteration_duration.............: avg=1ms      min=332.87µs med=796.47µs max=30.76ms  p(90)=1.38ms  p(95)=1.98ms  p(99)=4.54ms  
+     iterations.....................: 15840   3958.810787/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 4       min=4              max=4
+     vus_max........................: 4       min=4              max=4
+
+
+running (04.0s), 0/4 VUs, 15840 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 4 VUs  4s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-04-multi-tenant.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-04-multi-tenant.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-04-multi-tenant-gateway.csv
+ Container gateway-perf-1796544914-73710-k6-run-7df256edbaba Creating 
+ Container gateway-perf-1796544914-73710-k6-run-7df256edbaba Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 11s max duration (incl. graceful stop):
+              * workload: Up to 10 looping VUs for 6s over 3 stages (gracefulRampDown: 5s, gracefulStop: 30s)
+
+
+running (01.0s), 02/10 VUs, 62 complete and 0 interrupted iterations
+workload   [  17% ] 02/10 VUs  1.0s/6.0s
+
+running (02.0s), 04/10 VUs, 313 complete and 0 interrupted iterations
+workload   [  33% ] 04/10 VUs  2.0s/6.0s
+
+running (03.0s), 07/10 VUs, 749 complete and 0 interrupted iterations
+workload   [  50% ] 07/10 VUs  3.0s/6.0s
+
+running (04.0s), 09/10 VUs, 1411 complete and 0 interrupted iterations
+workload   [  67% ] 09/10 VUs  4.0s/6.0s
+
+running (05.0s), 06/10 VUs, 2070 complete and 0 interrupted iterations
+workload   [  83% ] 06/10 VUs  5.0s/6.0s
+
+running (06.0s), 01/10 VUs, 2314 complete and 0 interrupted iterations
+workload   [ 100% ] 01/10 VUs  6.0s/6.0s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 2315 out of 2315
+     data_received..................: 438 kB  73 kB/s
+     data_sent......................: 414 kB  69 kB/s
+     http_req_blocked...............: avg=4.41µs  min=625ns   med=2.04µs  max=1.73ms   p(90)=4.1µs   p(95)=5.16µs  p(99)=12.81µs 
+     http_req_connecting............: avg=969ns   min=0s      med=0s      max=433.58µs p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=12.44ms min=10.6ms  med=12.08ms max=22.84ms  p(90)=13.88ms p(95)=15.25ms p(99)=18.74ms 
+       { expected_response:true }...: avg=12.44ms min=10.6ms  med=12.08ms max=22.84ms  p(90)=13.88ms p(95)=15.25ms p(99)=18.74ms 
+     http_req_failed................: 0.00%   0 out of 2315
+     http_req_receiving.............: avg=39.96µs min=6.66µs  med=27.87µs max=436.04µs p(90)=75.09µs p(95)=96.73µs p(99)=167.33µs
+     http_req_sending...............: avg=10.86µs min=2.25µs  med=6.16µs  max=2.09ms   p(90)=13.16µs p(95)=18.09µs p(99)=57.16µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=12.39ms min=10.58ms med=12.03ms max=22.82ms  p(90)=13.81ms p(95)=15.2ms  p(99)=18.4ms  
+     http_reqs......................: 2315    385.682993/s
+     iteration_duration.............: avg=12.54ms min=10.65ms med=12.18ms max=22.92ms  p(90)=14.02ms p(95)=15.42ms p(99)=18.83ms 
+     iterations.....................: 2315    385.682993/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 1       min=1            max=9 
+     vus_max........................: 10      min=10           max=10
+
+
+running (06.0s), 00/10 VUs, 2315 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 00/10 VUs  6s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-05-ramp.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-05-ramp.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-05-ramp-gateway.csv
+ Container gateway-perf-1796544914-73710-k6-run-65c135fa7082 Creating 
+ Container gateway-perf-1796544914-73710-k6-run-65c135fa7082 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 40s max duration (incl. graceful stop):
+              * workload: 5 looping VUs for 10s (gracefulStop: 30s)
+
+
+running (01.0s), 5/5 VUs, 4688 complete and 0 interrupted iterations
+workload   [  10% ] 5 VUs  01.0s/10s
+
+running (02.0s), 5/5 VUs, 10232 complete and 0 interrupted iterations
+workload   [  20% ] 5 VUs  02.0s/10s
+
+running (03.0s), 5/5 VUs, 15352 complete and 0 interrupted iterations
+workload   [  30% ] 5 VUs  03.0s/10s
+
+running (04.0s), 5/5 VUs, 20560 complete and 0 interrupted iterations
+workload   [  40% ] 5 VUs  04.0s/10s
+
+running (05.0s), 5/5 VUs, 26020 complete and 0 interrupted iterations
+workload   [  50% ] 5 VUs  05.0s/10s
+
+running (06.0s), 5/5 VUs, 31539 complete and 0 interrupted iterations
+workload   [  60% ] 5 VUs  06.0s/10s
+
+running (07.0s), 5/5 VUs, 36137 complete and 0 interrupted iterations
+workload   [  70% ] 5 VUs  07.0s/10s
+
+running (08.0s), 5/5 VUs, 41127 complete and 0 interrupted iterations
+workload   [  80% ] 5 VUs  08.0s/10s
+
+running (09.0s), 5/5 VUs, 46061 complete and 0 interrupted iterations
+workload   [  90% ] 5 VUs  09.0s/10s
+
+running (10.0s), 5/5 VUs, 51349 complete and 0 interrupted iterations
+workload   [ 100% ] 5 VUs  10.0s/10s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 51359 out of 51359
+     data_received..................: 12 MB   1.2 MB/s
+     data_sent......................: 8.7 MB  873 kB/s
+     http_req_blocked...............: avg=1.47µs   min=583ns    med=959ns    max=680.58µs p(90)=1.75µs  p(95)=2.75µs  p(99)=6.7µs   
+     http_req_connecting............: avg=17ns     min=0s       med=0s       max=317.91µs p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=925.24µs min=248.58µs med=779.2µs  max=25.13ms  p(90)=1.26ms  p(95)=1.6ms   p(99)=3.65ms  
+       { expected_response:true }...: avg=925.24µs min=248.58µs med=779.2µs  max=25.13ms  p(90)=1.26ms  p(95)=1.6ms   p(99)=3.65ms  
+     http_req_failed................: 0.00%   0 out of 51359
+     http_req_receiving.............: avg=21.89µs  min=4.41µs   med=11.95µs  max=9.91ms   p(90)=50.58µs p(95)=71.29µs p(99)=141.74µs
+     http_req_sending...............: avg=5µs      min=1.75µs   med=2.66µs   max=2.67ms   p(90)=5µs     p(95)=9.37µs  p(99)=32.34µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=898.35µs min=238µs    med=755.45µs max=25.07ms  p(90)=1.22ms  p(95)=1.55ms  p(99)=3.6ms   
+     http_reqs......................: 51359   5135.55354/s
+     iteration_duration.............: avg=969.1µs  min=274µs    med=817.45µs max=26.1ms   p(90)=1.32ms  p(95)=1.69ms  p(99)=3.79ms  
+     iterations.....................: 51359   5135.55354/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 5       min=5              max=5
+     vus_max........................: 5       min=5              max=5
+
+
+running (10.0s), 0/5 VUs, 51359 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 5 VUs  10s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-06-sustained.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-06-sustained.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-06-sustained-gateway.csv
+ Container gateway-perf-1796544914-73710-k6-run-ac6fd898794e Creating 
+ Container gateway-perf-1796544914-73710-k6-run-ac6fd898794e Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 38s max duration (incl. graceful stop):
+              * workload: 1 looping VUs for 8s (gracefulStop: 30s)
+
+
+running (01.0s), 1/1 VUs, 1636 complete and 0 interrupted iterations
+workload   [  12% ] 1 VUs  1.0s/8s
+
+running (02.0s), 1/1 VUs, 3779 complete and 0 interrupted iterations
+workload   [  25% ] 1 VUs  2.0s/8s
+
+running (03.0s), 1/1 VUs, 5885 complete and 0 interrupted iterations
+workload   [  37% ] 1 VUs  3.0s/8s
+
+running (04.0s), 1/1 VUs, 8027 complete and 0 interrupted iterations
+workload   [  50% ] 1 VUs  4.0s/8s
+
+running (05.0s), 1/1 VUs, 10217 complete and 0 interrupted iterations
+workload   [  62% ] 1 VUs  5.0s/8s
+
+running (06.0s), 1/1 VUs, 12188 complete and 0 interrupted iterations
+workload   [  75% ] 1 VUs  6.0s/8s
+
+running (07.0s), 1/1 VUs, 14313 complete and 0 interrupted iterations
+workload   [  87% ] 1 VUs  7.0s/8s
+
+running (08.0s), 1/1 VUs, 16451 complete and 0 interrupted iterations
+workload   [ 100% ] 1 VUs  8.0s/8s
+
+     ✓ response status is expected
+
+   ✓ checks............................: 100.00% 16459 out of 16459
+     data_received.....................: 4.2 MB  521 kB/s
+     data_sent.........................: 2.9 MB  366 kB/s
+   ✓ expected_rate_limited_responses...: 16454   2056.706658/s
+     http_req_blocked..................: avg=1.67µs   min=667ns    med=1.04µs   max=5.33ms   p(90)=1.66µs   p(95)=2.2µs    p(99)=4.35µs 
+     http_req_connecting...............: avg=55ns     min=0s       med=0s       max=910.2µs  p(90)=0s       p(95)=0s       p(99)=0s     
+     http_req_duration.................: avg=440.08µs min=184.12µs med=394.08µs max=12.27ms  p(90)=536.17µs p(95)=658.67µs p(99)=1.18ms 
+       { expected_response:true }......: avg=440.08µs min=184.12µs med=394.08µs max=12.27ms  p(90)=536.17µs p(95)=658.67µs p(99)=1.18ms 
+     http_req_failed...................: 0.00%   0 out of 16459
+     http_req_receiving................: avg=21.45µs  min=7.66µs   med=15.91µs  max=488.5µs  p(90)=34.29µs  p(95)=48.87µs  p(99)=95.57µs
+     http_req_sending..................: avg=3.63µs   min=1.87µs   med=2.75µs   max=398.95µs p(90)=4.25µs   p(95)=5.62µs   p(99)=14.86µs
+     http_req_tls_handshaking..........: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s     
+     http_req_waiting..................: avg=414.99µs min=169.91µs med=372.66µs max=12.11ms  p(90)=500.21µs p(95)=617.15µs p(99)=1.09ms 
+     http_reqs.........................: 16459   2057.331645/s
+     iteration_duration................: avg=482.18µs min=213.62µs med=429.91µs max=17.46ms  p(90)=590.8µs  p(95)=723.37µs p(99)=1.33ms 
+     iterations........................: 16459   2057.331645/s
+   ✓ unexpected_http_responses.........: 0       0/s
+     vus...............................: 1       min=1              max=1
+     vus_max...........................: 1       min=1              max=1
+
+
+running (08.0s), 0/1 VUs, 16459 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 1 VUs  8s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-07-rate-limit.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-07-rate-limit.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-smoke/20261206T081514Z-73710-07-rate-limit-limited-gateway.csv

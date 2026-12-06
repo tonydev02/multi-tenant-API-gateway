@@ -67,18 +67,18 @@ scripts/performance/run-local.sh smoke
 scripts/performance/run-local.sh full
 ```
 
-The full k6 profile (`20261206T071256Z-64940`) ran in an isolated local Docker network on Darwin arm64, Docker Desktop (8 CPUs, about 7.65 GiB), with k6 0.56.0.
+The full k6 profile (`20261206T081721Z-74174`) ran in an isolated local Docker network on Darwin arm64 (8 logical CPUs, 16 GiB host memory; Docker Engine 29.7.2 / Compose 5.5.0, about 7.65 GiB available to containers) with k6 0.56.0. It completed 696,497 requests/checks with zero failed checks or unexpected responses; 30,416 rate-limit responses were expected HTTP 429s.
 
 | Scenario | Workload | Requests/s | p95 | p99 | Unexpected responses |
 |---|---|---:|---:|---:|---:|
-| Ramp | 0→50 VUs, 50s | 1,224 | 45.31 ms | 73.74 ms | 0 |
-| Sustained | 20 VUs, 60s | 3,207 | 17.84 ms | 30.67 ms | 0 |
+| Ramp | 0→50 VUs, 50s | 1,365 | 43.72 ms | 70.68 ms | 0 |
+| Sustained | 20 VUs, 60s | 4,586 | 13.40 ms | 22.50 ms | 0 |
 
-These are isolated local measurements, not production capacity. The report records the complete profile, historical runs, and methodology.
+These are isolated local measurements, not production capacity. The report preserves the earlier profile; runs are separate observations, not a controlled comparison.
 
 ## Deployment identity
 
-The Render Docker build embeds the provider build commit in `GET /version`; a local build without metadata returns `unknown`. Cloudflare Pages' build emits `/version.json` from `CF_PAGES_COMMIT_SHA`. Provider-built metadata—not the GitHub workflow hook SHA—is the deployed artifact identity. Provider project settings remain external configuration; see the [deployment guide](deployments/README.md).
+Backend `/version` returns only Render's deployed `RENDER_GIT_COMMIT` when available, then falls back to an embedded build-time SHA or `unknown`. Cloudflare Pages emits `/version.json` from `CF_PAGES_COMMIT_SHA`. Verify these provider-built values; a successful deployment hook alone does not identify the artifact. Provider project settings remain external; see the [deployment guide](deployments/README.md).
 
 ## Known limitations
 

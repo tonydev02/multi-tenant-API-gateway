@@ -19,3 +19,15 @@
 - Commit and push the reviewed branch, open a PR to `main`, and merge only after required checks pass and the final diff is reviewed.
 - Deploy only through existing hooks after merge. Do not change repository protection, provider settings, paid services, or infrastructure without separate approval.
 - Investigate intermittent availability only with available provider/application evidence; do not assume cold starts or change infrastructure speculatively.
+
+## Post-merge Render identity follow-up
+
+- Evidence: PR #6 merged as `9fe368940c2c7135ae78b92f0523ab289ad0b635`. The Render hook workflow completed, and public `/health` plus `/readyz` returned 200, but `/version` returned `{"commit":"unknown"}`. Cloudflare `/version.json` reports the merge SHA. Do not treat the Render hook SHA or workflow success as proof of the backend artifact SHA.
+- No functional health/readiness regression or schema change was observed. Stop production credential probes and further deploy attempts until the Render build-identity path is understood and verified.
+
+## Follow-up sequence
+1. Verify the official Render Docker-build and reserved-environment-variable semantics; document only claims supported by primary sources. **Complete:** provider docs confirm `RENDER_GIT_COMMIT` identifies the deployed service commit at runtime, but do not establish system-variable propagation into Docker `ARG`.
+2. Implement the least-assumption backend identity path that returns the actual Render-selected source commit, retaining an explicit local `unknown` fallback; add focused tests without exposing other environment values. **Complete:** runtime `RENDER_GIT_COMMIT` takes precedence over the embedded value and explicit fallback.
+3. Update build/deployment docs and the final source fingerprint; preserve the pre-deployment and first-deployment observations. **Complete:** follow-up fingerprint and both prior deployment observations are recorded in the engineering report.
+4. Rerun Go, PostgreSQL/Redis, race, vet/build, coverage, frontend, Compose, and local performance verification. **Complete:** the startup-only identity fix passed the full local suite; the full performance profile was rerun and separately labeled in the report.
+5. Open a focused PR from `main`, require green CI, review and merge; allow the existing Render hook once. Verify `/version` equals the merge commit before safe missing/invalid-credential GETs. If health or readiness regresses, stop and assess rollback. **Pending.**

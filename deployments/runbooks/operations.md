@@ -17,7 +17,7 @@
    - Confirm connection stability and no hard-limit throttling.
 
 ## Build identity
-- Compare `GET /version` with the source revision selected for the Render deploy. The endpoint reports the provider-built backend commit; a successful hook response alone does not prove deployment completion.
+- Compare `GET /version` with the source revision selected by Render. The backend prefers Render's runtime `RENDER_GIT_COMMIT`, then optional linker metadata, then `unknown`; a successful hook response alone does not prove artifact identity.
 - Compare the deployed frontend `/version.json` `commit` with Cloudflare Pages build records. The Pages build's `CF_PAGES_COMMIT_SHA` is authoritative; the separate hook workflow SHA is not.
 - If provider logs are unavailable, record the identity as unverified rather than inferring it from GitHub Actions.
 

@@ -1,0 +1,1344 @@
+ Image gateway-perf-1796545041-74174-upstream Building 
+ Image gateway-perf-1796545041-74174-gateway Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.22kB done
+#1 DONE 0.0s
+
+#2 [upstream internal] load build definition from Dockerfile
+#2 transferring dockerfile: 327B done
+#2 DONE 0.0s
+
+#3 [gateway internal] load build definition from Dockerfile.performance
+#3 transferring dockerfile: 399B done
+#3 DONE 0.0s
+
+#4 [gateway internal] load metadata for docker.io/library/alpine:3.21
+#4 DONE 0.8s
+
+#5 [gateway internal] load metadata for docker.io/library/golang:1.25.0-alpine
+#5 DONE 0.8s
+
+#6 [upstream internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [gateway internal] load .dockerignore
+#7 transferring context: 83B done
+#7 DONE 0.0s
+
+#8 [upstream builder 1/4] FROM docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440
+#8 resolve docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440 0.0s done
+#8 DONE 0.0s
+
+#9 [upstream stage-1 1/2] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#9 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.0s done
+#9 DONE 0.0s
+
+#10 [upstream internal] load build context
+#10 transferring context: 29B done
+#10 DONE 0.0s
+
+#11 [gateway internal] load build context
+#11 transferring context: 2.55kB done
+#11 DONE 0.0s
+
+#12 [upstream builder 4/4] RUN CGO_ENABLED=0 GO111MODULE=off go build -trimpath -o /out/upstream main.go
+#12 CACHED
+
+#13 [upstream builder 3/4] COPY main.go ./
+#13 CACHED
+
+#14 [gateway builder 3/6] COPY go.mod go.sum ./
+#14 CACHED
+
+#15 [gateway stage-1 2/3] RUN apk add --no-cache ca-certificates
+#15 CACHED
+
+#16 [gateway builder 2/4] WORKDIR /src
+#16 CACHED
+
+#17 [gateway builder 5/6] COPY . .
+#17 CACHED
+
+#18 [gateway builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/gateway ./cmd/server
+#18 CACHED
+
+#19 [gateway builder 4/6] RUN go mod download
+#19 CACHED
+
+#20 [gateway stage-1 3/3] COPY --from=builder /out/gateway /usr/local/bin/gateway
+#20 CACHED
+
+#21 [upstream stage-1 2/2] COPY --from=builder /out/upstream /usr/local/bin/upstream
+#21 CACHED
+
+#22 [upstream] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:d4166c1fc46933c673bd484937fa7d4b07532c6b6206e627e93543d7fe5bd703 0.0s done
+#22 exporting config sha256:8b8f457261a301e67f5065dfdc79e785ed422f72129a63a8b3ff1d0875959424 0.0s done
+#22 exporting attestation manifest sha256:aff2fa3b127075d45d2a93e998a2b75be8da615e268063c9b304d6726ceeab18 0.0s done
+#22 exporting manifest list sha256:de33134d58ae121972c7f1e0280da52edece9c08aeb0134d3870e5ae9e964a7f done
+#22 naming to docker.io/library/gateway-perf-1796545041-74174-upstream:latest done
+#22 unpacking to docker.io/library/gateway-perf-1796545041-74174-upstream:latest done
+#22 DONE 0.1s
+
+#23 [gateway] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:2596d69f592c271ae46ff1eb8a5a057b0ade96e2b35e026d55c5257e734c88b1 0.0s done
+#23 exporting config sha256:55f99a264ab6a1ce1af5474911f43bfee19bedeb0000d2cd226a32e049b92f24 0.0s done
+#23 exporting attestation manifest sha256:e2622a5e0a319d91cdaac37f2a8ca4572c8d3a6628b014ad228f63f956f9e3e3 0.0s done
+#23 exporting manifest list sha256:99ed9f260c16a59dffccd466c69d9827cd20b12ff6772c0114d181c300badd5c done
+#23 naming to docker.io/library/gateway-perf-1796545041-74174-gateway:latest done
+#23 unpacking to docker.io/library/gateway-perf-1796545041-74174-gateway:latest done
+#23 DONE 0.1s
+
+#24 [upstream] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#25 [gateway] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image gateway-perf-1796545041-74174-gateway Built 
+ Image gateway-perf-1796545041-74174-upstream Built 
+ Network gateway-perf-1796545041-74174_default Creating 
+ Network gateway-perf-1796545041-74174_default Creating 
+ Network gateway-perf-1796545041-74174_default Created 
+ Network gateway-perf-1796545041-74174_default Created 
+ Container gateway-perf-1796545041-74174-postgres-1 Creating 
+ Container gateway-perf-1796545041-74174-redis-1 Creating 
+ Container gateway-perf-1796545041-74174-upstream-1 Creating 
+ Container gateway-perf-1796545041-74174-upstream-1 Created 
+ Container gateway-perf-1796545041-74174-redis-1 Created 
+ Container gateway-perf-1796545041-74174-postgres-1 Created 
+ Container gateway-perf-1796545041-74174-gateway-1 Creating 
+ Container gateway-perf-1796545041-74174-gateway-1 Created 
+ Container gateway-perf-1796545041-74174-postgres-1 Starting 
+ Container gateway-perf-1796545041-74174-redis-1 Starting 
+ Container gateway-perf-1796545041-74174-upstream-1 Starting 
+ Container gateway-perf-1796545041-74174-upstream-1 Started 
+ Container gateway-perf-1796545041-74174-redis-1 Started 
+ Container gateway-perf-1796545041-74174-postgres-1 Started 
+ Container gateway-perf-1796545041-74174-upstream-1 Waiting 
+ Container gateway-perf-1796545041-74174-postgres-1 Waiting 
+ Container gateway-perf-1796545041-74174-redis-1 Waiting 
+ Container gateway-perf-1796545041-74174-redis-1 Healthy 
+ Container gateway-perf-1796545041-74174-upstream-1 Healthy 
+ Container gateway-perf-1796545041-74174-postgres-1 Healthy 
+ Container gateway-perf-1796545041-74174-gateway-1 Starting 
+ Container gateway-perf-1796545041-74174-gateway-1 Started 
+ Image gateway-perf-1796545041-74174-gateway Building 
+ Image gateway-perf-1796545041-74174-gateway-limited Building 
+ Image gateway-perf-1796545041-74174-upstream Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.79kB done
+#1 DONE 0.0s
+
+#2 [gateway-limited internal] load build definition from Dockerfile.performance
+#2 transferring dockerfile: 399B done
+#2 DONE 0.0s
+
+#3 [upstream internal] load build definition from Dockerfile
+#3 transferring dockerfile: 327B done
+#3 DONE 0.0s
+
+#4 [gateway internal] load metadata for docker.io/library/golang:1.25.0-alpine
+#4 DONE 0.3s
+
+#5 [upstream internal] load metadata for docker.io/library/alpine:3.21
+#5 DONE 0.3s
+
+#6 [upstream internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [gateway-limited internal] load .dockerignore
+#7 transferring context: 83B done
+#7 DONE 0.0s
+
+#8 [gateway stage-1 1/2] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#8 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.0s done
+#8 DONE 0.0s
+
+#9 [upstream builder 1/4] FROM docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440
+#9 resolve docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440 0.0s done
+#9 DONE 0.0s
+
+#10 [upstream internal] load build context
+#10 transferring context: 29B done
+#10 DONE 0.0s
+
+#11 [gateway internal] load build context
+#11 transferring context: 2.55kB done
+#11 DONE 0.0s
+
+#12 [upstream builder 4/4] RUN CGO_ENABLED=0 GO111MODULE=off go build -trimpath -o /out/upstream main.go
+#12 CACHED
+
+#13 [upstream builder 3/4] COPY main.go ./
+#13 CACHED
+
+#14 [upstream stage-1 2/2] COPY --from=builder /out/upstream /usr/local/bin/upstream
+#14 CACHED
+
+#15 [gateway builder 2/4] WORKDIR /src
+#15 CACHED
+
+#16 [gateway stage-1 2/3] RUN apk add --no-cache ca-certificates
+#16 CACHED
+
+#17 [gateway builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/gateway ./cmd/server
+#17 CACHED
+
+#18 [gateway builder 5/6] COPY . .
+#18 CACHED
+
+#19 [gateway builder 3/6] COPY go.mod go.sum ./
+#19 CACHED
+
+#20 [gateway builder 4/6] RUN go mod download
+#20 CACHED
+
+#21 [gateway stage-1 3/3] COPY --from=builder /out/gateway /usr/local/bin/gateway
+#21 CACHED
+
+#22 [upstream] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:d4166c1fc46933c673bd484937fa7d4b07532c6b6206e627e93543d7fe5bd703 done
+#22 exporting config sha256:8b8f457261a301e67f5065dfdc79e785ed422f72129a63a8b3ff1d0875959424 done
+#22 exporting attestation manifest sha256:ddfeb235e1c7d32330338132f9fffb883b6abea678f216e6eef872426f968f27
+#22 exporting attestation manifest sha256:ddfeb235e1c7d32330338132f9fffb883b6abea678f216e6eef872426f968f27 0.0s done
+#22 exporting manifest list sha256:4df40fd622e4d77b64fee6fe12458e782ed2cb8cf56bc7b80b8fbbb286de74c8 0.0s done
+#22 naming to docker.io/library/gateway-perf-1796545041-74174-upstream:latest done
+#22 unpacking to docker.io/library/gateway-perf-1796545041-74174-upstream:latest done
+#22 DONE 0.1s
+
+#23 [gateway] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:2596d69f592c271ae46ff1eb8a5a057b0ade96e2b35e026d55c5257e734c88b1 done
+#23 exporting config sha256:55f99a264ab6a1ce1af5474911f43bfee19bedeb0000d2cd226a32e049b92f24 done
+#23 exporting attestation manifest sha256:1ba60d52b2a75ae9f6691e934850bb2a16ee3580a0a3bf8554c10a1b09d4494a 0.0s done
+#23 exporting manifest list sha256:6dfece47532ecd3dfc5256e2777cc206c7d9675c82f7724ea08910d75e30c937 0.0s done
+#23 naming to docker.io/library/gateway-perf-1796545041-74174-gateway:latest done
+#23 unpacking to docker.io/library/gateway-perf-1796545041-74174-gateway:latest done
+#23 DONE 0.1s
+
+#24 [gateway-limited] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:fd0f559566e78be0ce92394c3376da1ed85ff673cfd1fd720f32be42df6eba05 0.0s done
+#24 exporting config sha256:ccca1797e10f31d9e9e6b63f067907c4a667b2d335bfd1053f023f3600fdaf52 0.0s done
+#24 exporting attestation manifest sha256:9d57de8b9241e18ad42274990ab4abceded1c14dbf6b4e4b6ccde14890bcb4cf 0.0s done
+#24 exporting manifest list sha256:459e959f9666d9270aaacb75082243870ab431180bfebe04464caa7d5da73146 0.0s done
+#24 naming to docker.io/library/gateway-perf-1796545041-74174-gateway-limited:latest done
+#24 unpacking to docker.io/library/gateway-perf-1796545041-74174-gateway-limited:latest done
+#24 DONE 0.1s
+
+#25 [gateway] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#26 [upstream] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [gateway-limited] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image gateway-perf-1796545041-74174-upstream Built 
+ Image gateway-perf-1796545041-74174-gateway Built 
+ Image gateway-perf-1796545041-74174-gateway-limited Built 
+ Container gateway-perf-1796545041-74174-redis-1 Running 
+ Container gateway-perf-1796545041-74174-upstream-1 Running 
+ Container gateway-perf-1796545041-74174-gateway-1 Running 
+ Container gateway-perf-1796545041-74174-postgres-1 Running 
+ Container gateway-perf-1796545041-74174-gateway-limited-1 Creating 
+ Container gateway-perf-1796545041-74174-gateway-limited-1 Created 
+ Container gateway-perf-1796545041-74174-redis-1 Waiting 
+ Container gateway-perf-1796545041-74174-upstream-1 Waiting 
+ Container gateway-perf-1796545041-74174-postgres-1 Waiting 
+ Container gateway-perf-1796545041-74174-upstream-1 Healthy 
+ Container gateway-perf-1796545041-74174-redis-1 Healthy 
+ Container gateway-perf-1796545041-74174-postgres-1 Healthy 
+ Container gateway-perf-1796545041-74174-gateway-1 Waiting 
+ Container gateway-perf-1796545041-74174-gateway-1 Healthy 
+ Container gateway-perf-1796545041-74174-gateway-limited-1 Starting 
+ Container gateway-perf-1796545041-74174-gateway-limited-1 Started 
+ Container gateway-perf-1796545041-74174-k6-run-202bde165b9f Creating 
+ Container gateway-perf-1796545041-74174-k6-run-202bde165b9f Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 45s max duration (incl. graceful stop):
+              * workload: 10 looping VUs for 15s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 820 complete and 0 interrupted iterations
+workload   [   7% ] 10 VUs  01.0s/15s
+
+running (02.0s), 10/10 VUs, 1681 complete and 0 interrupted iterations
+workload   [  13% ] 10 VUs  02.0s/15s
+
+running (03.0s), 10/10 VUs, 2511 complete and 0 interrupted iterations
+workload   [  20% ] 10 VUs  03.0s/15s
+
+running (04.0s), 10/10 VUs, 3361 complete and 0 interrupted iterations
+workload   [  27% ] 10 VUs  04.0s/15s
+
+running (05.0s), 10/10 VUs, 4121 complete and 0 interrupted iterations
+workload   [  33% ] 10 VUs  05.0s/15s
+
+running (06.0s), 10/10 VUs, 4882 complete and 0 interrupted iterations
+workload   [  40% ] 10 VUs  06.0s/15s
+
+running (07.0s), 10/10 VUs, 5731 complete and 0 interrupted iterations
+workload   [  47% ] 10 VUs  07.0s/15s
+
+running (08.0s), 10/10 VUs, 6590 complete and 0 interrupted iterations
+workload   [  53% ] 10 VUs  08.0s/15s
+
+running (09.0s), 10/10 VUs, 7401 complete and 0 interrupted iterations
+workload   [  60% ] 10 VUs  09.0s/15s
+
+running (10.0s), 10/10 VUs, 8251 complete and 0 interrupted iterations
+workload   [  67% ] 10 VUs  10.0s/15s
+
+running (11.0s), 10/10 VUs, 9043 complete and 0 interrupted iterations
+workload   [  73% ] 10 VUs  11.0s/15s
+
+running (12.0s), 10/10 VUs, 9874 complete and 0 interrupted iterations
+workload   [  80% ] 10 VUs  12.0s/15s
+
+running (13.0s), 10/10 VUs, 10694 complete and 0 interrupted iterations
+workload   [  87% ] 10 VUs  13.0s/15s
+
+running (14.0s), 10/10 VUs, 11534 complete and 0 interrupted iterations
+workload   [  93% ] 10 VUs  14.0s/15s
+
+running (15.0s), 10/10 VUs, 12360 complete and 0 interrupted iterations
+workload   [ 100% ] 10 VUs  15.0s/15s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 12370 out of 12370
+     data_received..................: 1.8 MB  123 kB/s
+     data_sent......................: 1.0 MB  68 kB/s
+     http_req_blocked...............: avg=6.05µs  min=625ns   med=2.91µs  max=2.83ms  p(90)=6.12µs  p(95)=7.5µs    p(99)=23.81µs 
+     http_req_connecting............: avg=985ns   min=0s      med=0s      max=1.39ms  p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_duration..............: avg=11.95ms min=10.12ms med=11.64ms max=53.44ms p(90)=12.98ms p(95)=13.84ms  p(99)=18.28ms 
+       { expected_response:true }...: avg=11.95ms min=10.12ms med=11.64ms max=53.44ms p(90)=12.98ms p(95)=13.84ms  p(99)=18.28ms 
+     http_req_failed................: 0.00%   0 out of 12370
+     http_req_receiving.............: avg=61.79µs min=6µs     med=34.2µs  max=24.68ms p(90)=96.37µs p(95)=130.69µs p(99)=468.11µs
+     http_req_sending...............: avg=14.31µs min=1.79µs  med=8.16µs  max=3.4ms   p(90)=18.2µs  p(95)=24.43µs  p(99)=100.45µs
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_waiting...............: avg=11.87ms min=10.1ms  med=11.58ms max=53.39ms p(90)=12.87ms p(95)=13.75ms  p(99)=18.05ms 
+     http_reqs......................: 12370   824.612733/s
+     iteration_duration.............: avg=12.1ms  min=10.16ms med=11.78ms max=62.59ms p(90)=13.18ms p(95)=14.09ms  p(99)=18.51ms 
+     iterations.....................: 12370   824.612733/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 10      min=10             max=10
+     vus_max........................: 10      min=10             max=10
+
+
+running (15.0s), 00/10 VUs, 12370 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 10 VUs  15s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-01-direct.json and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-01-direct.log
+ Container gateway-perf-1796545041-74174-k6-run-6419943839d2 Creating 
+ Container gateway-perf-1796545041-74174-k6-run-6419943839d2 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 45s max duration (incl. graceful stop):
+              * workload: 10 looping VUs for 15s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 840 complete and 0 interrupted iterations
+workload   [   7% ] 10 VUs  01.0s/15s
+
+running (02.0s), 10/10 VUs, 1690 complete and 0 interrupted iterations
+workload   [  13% ] 10 VUs  02.0s/15s
+
+running (03.0s), 10/10 VUs, 2460 complete and 0 interrupted iterations
+workload   [  20% ] 10 VUs  03.0s/15s
+
+running (04.0s), 10/10 VUs, 3256 complete and 0 interrupted iterations
+workload   [  27% ] 10 VUs  04.0s/15s
+
+running (05.0s), 10/10 VUs, 3887 complete and 0 interrupted iterations
+workload   [  33% ] 10 VUs  05.0s/15s
+
+running (06.0s), 10/10 VUs, 4727 complete and 0 interrupted iterations
+workload   [  40% ] 10 VUs  06.0s/15s
+
+running (07.0s), 10/10 VUs, 5557 complete and 0 interrupted iterations
+workload   [  47% ] 10 VUs  07.0s/15s
+
+running (08.0s), 10/10 VUs, 6357 complete and 0 interrupted iterations
+workload   [  53% ] 10 VUs  08.0s/15s
+
+running (09.0s), 10/10 VUs, 7206 complete and 0 interrupted iterations
+workload   [  60% ] 10 VUs  09.0s/15s
+
+running (10.0s), 10/10 VUs, 8026 complete and 0 interrupted iterations
+workload   [  67% ] 10 VUs  10.0s/15s
+
+running (11.0s), 10/10 VUs, 8886 complete and 0 interrupted iterations
+workload   [  73% ] 10 VUs  11.0s/15s
+
+running (12.0s), 10/10 VUs, 9746 complete and 0 interrupted iterations
+workload   [  80% ] 10 VUs  12.0s/15s
+
+running (13.0s), 10/10 VUs, 10636 complete and 0 interrupted iterations
+workload   [  87% ] 10 VUs  13.0s/15s
+
+running (14.0s), 10/10 VUs, 11516 complete and 0 interrupted iterations
+workload   [  93% ] 10 VUs  14.0s/15s
+
+running (15.0s), 10/10 VUs, 12356 complete and 0 interrupted iterations
+workload   [ 100% ] 10 VUs  15.0s/15s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 12376 out of 12376
+     data_received..................: 1.8 MB  123 kB/s
+     data_sent......................: 1.0 MB  68 kB/s
+     http_req_blocked...............: avg=5.32µs  min=625ns   med=2.7µs   max=1.7ms    p(90)=5.95µs  p(95)=7.2µs   p(99)=20.41µs 
+     http_req_connecting............: avg=244ns   min=0s      med=0s      max=550.41µs p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=11.95ms min=10.15ms med=11.53ms max=191ms    p(90)=12.77ms p(95)=13.4ms  p(99)=18.37ms 
+       { expected_response:true }...: avg=11.95ms min=10.15ms med=11.53ms max=191ms    p(90)=12.77ms p(95)=13.4ms  p(99)=18.37ms 
+     http_req_failed................: 0.00%   0 out of 12376
+     http_req_receiving.............: avg=77.2µs  min=5.95µs  med=32.91µs max=122.32ms p(90)=90.27µs p(95)=128.3µs p(99)=420.26µs
+     http_req_sending...............: avg=13.67µs min=1.79µs  med=7.83µs  max=2.44ms   p(90)=17.95µs p(95)=23.95µs p(99)=93.4µs  
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=11.86ms min=10.1ms  med=11.46ms max=105.36ms p(90)=12.67ms p(95)=13.28ms p(99)=18.27ms 
+     http_reqs......................: 12376   824.438124/s
+     iteration_duration.............: avg=12.11ms min=10.2ms  med=11.65ms max=191.1ms  p(90)=12.94ms p(95)=13.66ms p(99)=18.5ms  
+     iterations.....................: 12376   824.438124/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 10      min=10             max=10
+     vus_max........................: 10      min=10             max=10
+
+
+running (15.0s), 00/10 VUs, 12376 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 10 VUs  15s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-02-direct.json and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-02-direct.log
+ Container gateway-perf-1796545041-74174-k6-run-673fc92ecbd5 Creating 
+ Container gateway-perf-1796545041-74174-k6-run-673fc92ecbd5 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 45s max duration (incl. graceful stop):
+              * workload: 10 looping VUs for 15s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 726 complete and 0 interrupted iterations
+workload   [   7% ] 10 VUs  01.0s/15s
+
+running (02.0s), 10/10 VUs, 1492 complete and 0 interrupted iterations
+workload   [  13% ] 10 VUs  02.0s/15s
+
+running (03.0s), 10/10 VUs, 2294 complete and 0 interrupted iterations
+workload   [  20% ] 10 VUs  03.0s/15s
+
+running (04.0s), 10/10 VUs, 3086 complete and 0 interrupted iterations
+workload   [  27% ] 10 VUs  04.0s/15s
+
+running (05.0s), 10/10 VUs, 3912 complete and 0 interrupted iterations
+workload   [  33% ] 10 VUs  05.0s/15s
+
+running (06.0s), 10/10 VUs, 4730 complete and 0 interrupted iterations
+workload   [  40% ] 10 VUs  06.0s/15s
+
+running (07.0s), 10/10 VUs, 5535 complete and 0 interrupted iterations
+workload   [  47% ] 10 VUs  07.0s/15s
+
+running (08.0s), 10/10 VUs, 6330 complete and 0 interrupted iterations
+workload   [  53% ] 10 VUs  08.0s/15s
+
+running (09.0s), 10/10 VUs, 7137 complete and 0 interrupted iterations
+workload   [  60% ] 10 VUs  09.0s/15s
+
+running (10.0s), 10/10 VUs, 7964 complete and 0 interrupted iterations
+workload   [  67% ] 10 VUs  10.0s/15s
+
+running (11.0s), 10/10 VUs, 8762 complete and 0 interrupted iterations
+workload   [  73% ] 10 VUs  11.0s/15s
+
+running (12.0s), 10/10 VUs, 9592 complete and 0 interrupted iterations
+workload   [  80% ] 10 VUs  12.0s/15s
+
+running (13.0s), 10/10 VUs, 10422 complete and 0 interrupted iterations
+workload   [  87% ] 10 VUs  13.0s/15s
+
+running (14.0s), 10/10 VUs, 11259 complete and 0 interrupted iterations
+workload   [  93% ] 10 VUs  14.0s/15s
+
+running (15.0s), 10/10 VUs, 12060 complete and 0 interrupted iterations
+workload   [ 100% ] 10 VUs  15.0s/15s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 12070 out of 12070
+     data_received..................: 2.3 MB  152 kB/s
+     data_sent......................: 2.2 MB  144 kB/s
+     http_req_blocked...............: avg=5.12µs  min=666ns   med=1.7µs   max=3.76ms  p(90)=3.87µs  p(95)=4.87µs  p(99)=10.09µs 
+     http_req_connecting............: avg=849ns   min=0s      med=0s      max=2.24ms  p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=12.33ms min=10.54ms med=12.03ms max=39.2ms  p(90)=13.4ms  p(95)=14.1ms  p(99)=18.72ms 
+       { expected_response:true }...: avg=12.33ms min=10.54ms med=12.03ms max=39.2ms  p(90)=13.4ms  p(95)=14.1ms  p(99)=18.72ms 
+     http_req_failed................: 0.00%   0 out of 12070
+     http_req_receiving.............: avg=39.58µs min=7µs     med=22.83µs max=3.4ms   p(90)=70.54µs p(95)=96.58µs p(99)=251.83µs
+     http_req_sending...............: avg=10.13µs min=2.04µs  med=5.04µs  max=5.8ms   p(90)=12.62µs p(95)=15.83µs p(99)=53.38µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=12.28ms min=10.52ms med=11.98ms max=38.99ms p(90)=13.35ms p(95)=14.03ms p(99)=18.63ms 
+     http_reqs......................: 12070   804.30414/s
+     iteration_duration.............: avg=12.42ms min=10.57ms med=12.11ms max=39.26ms p(90)=13.5ms  p(95)=14.24ms p(99)=19.14ms 
+     iterations.....................: 12070   804.30414/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 10      min=10             max=10
+     vus_max........................: 10      min=10             max=10
+
+
+running (15.0s), 00/10 VUs, 12070 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 10 VUs  15s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-03-proxy.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-03-proxy.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-03-proxy-gateway.csv
+ Container gateway-perf-1796545041-74174-k6-run-145c7564f92a Creating 
+ Container gateway-perf-1796545041-74174-k6-run-145c7564f92a Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 45s max duration (incl. graceful stop):
+              * workload: 10 looping VUs for 15s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 812 complete and 0 interrupted iterations
+workload   [   7% ] 10 VUs  01.0s/15s
+
+running (02.0s), 10/10 VUs, 1628 complete and 0 interrupted iterations
+workload   [  13% ] 10 VUs  02.0s/15s
+
+running (03.0s), 10/10 VUs, 2408 complete and 0 interrupted iterations
+workload   [  20% ] 10 VUs  03.0s/15s
+
+running (04.0s), 10/10 VUs, 3219 complete and 0 interrupted iterations
+workload   [  27% ] 10 VUs  04.0s/15s
+
+running (05.0s), 10/10 VUs, 4045 complete and 0 interrupted iterations
+workload   [  33% ] 10 VUs  05.0s/15s
+
+running (06.0s), 10/10 VUs, 4879 complete and 0 interrupted iterations
+workload   [  40% ] 10 VUs  06.0s/15s
+
+running (07.0s), 10/10 VUs, 5699 complete and 0 interrupted iterations
+workload   [  47% ] 10 VUs  07.0s/15s
+
+running (08.0s), 10/10 VUs, 6520 complete and 0 interrupted iterations
+workload   [  53% ] 10 VUs  08.0s/15s
+
+running (09.0s), 10/10 VUs, 7334 complete and 0 interrupted iterations
+workload   [  60% ] 10 VUs  09.0s/15s
+
+running (10.0s), 10/10 VUs, 8176 complete and 0 interrupted iterations
+workload   [  67% ] 10 VUs  10.0s/15s
+
+running (11.0s), 10/10 VUs, 9007 complete and 0 interrupted iterations
+workload   [  73% ] 10 VUs  11.0s/15s
+
+running (12.0s), 10/10 VUs, 9831 complete and 0 interrupted iterations
+workload   [  80% ] 10 VUs  12.0s/15s
+
+running (13.0s), 10/10 VUs, 10634 complete and 0 interrupted iterations
+workload   [  87% ] 10 VUs  13.0s/15s
+
+running (14.0s), 10/10 VUs, 11470 complete and 0 interrupted iterations
+workload   [  93% ] 10 VUs  14.0s/15s
+
+running (15.0s), 10/10 VUs, 12277 complete and 0 interrupted iterations
+workload   [ 100% ] 10 VUs  15.0s/15s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 12293 out of 12293
+     data_received..................: 2.3 MB  155 kB/s
+     data_sent......................: 2.2 MB  147 kB/s
+     http_req_blocked...............: avg=3.97µs  min=667ns   med=1.66µs  max=6.44ms  p(90)=3.37µs  p(95)=4.62µs  p(99)=9.42µs  
+     http_req_connecting............: avg=632ns   min=0s      med=0s      max=2.59ms  p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=12.11ms min=10.51ms med=11.94ms max=32.1ms  p(90)=13.17ms p(95)=13.74ms p(99)=16.08ms 
+       { expected_response:true }...: avg=12.11ms min=10.51ms med=11.94ms max=32.1ms  p(90)=13.17ms p(95)=13.74ms p(99)=16.08ms 
+     http_req_failed................: 0.00%   0 out of 12293
+     http_req_receiving.............: avg=36.87µs min=6.37µs  med=22.37µs max=1.8ms   p(90)=67.04µs p(95)=89.24µs p(99)=206.55µs
+     http_req_sending...............: avg=9.78µs  min=2.08µs  med=5µs     max=5.78ms  p(90)=11.2µs  p(95)=14.7µs  p(99)=51.11µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=12.07ms min=10.5ms  med=11.89ms max=32.03ms p(90)=13.11ms p(95)=13.68ms p(99)=16.01ms 
+     http_reqs......................: 12293   818.954958/s
+     iteration_duration.............: avg=12.19ms min=10.56ms med=12.02ms max=32.27ms p(90)=13.26ms p(95)=13.86ms p(99)=16.17ms 
+     iterations.....................: 12293   818.954958/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 10      min=10             max=10
+     vus_max........................: 10      min=10             max=10
+
+
+running (15.0s), 00/10 VUs, 12293 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 10 VUs  15s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-04-proxy.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-04-proxy.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-04-proxy-gateway.csv
+ Container gateway-perf-1796545041-74174-k6-run-b092ee47b58a Creating 
+ Container gateway-perf-1796545041-74174-k6-run-b092ee47b58a Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 50s max duration (incl. graceful stop):
+              * workload: 10 looping VUs for 20s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 6446 complete and 0 interrupted iterations
+workload   [   5% ] 10 VUs  01.0s/20s
+
+running (02.0s), 10/10 VUs, 13838 complete and 0 interrupted iterations
+workload   [  10% ] 10 VUs  02.0s/20s
+
+running (03.0s), 10/10 VUs, 20456 complete and 0 interrupted iterations
+workload   [  15% ] 10 VUs  03.0s/20s
+
+running (04.0s), 10/10 VUs, 27780 complete and 0 interrupted iterations
+workload   [  20% ] 10 VUs  04.0s/20s
+
+running (05.0s), 10/10 VUs, 34796 complete and 0 interrupted iterations
+workload   [  25% ] 10 VUs  05.0s/20s
+
+running (06.0s), 10/10 VUs, 42126 complete and 0 interrupted iterations
+workload   [  30% ] 10 VUs  06.0s/20s
+
+running (07.0s), 10/10 VUs, 49386 complete and 0 interrupted iterations
+workload   [  35% ] 10 VUs  07.0s/20s
+
+running (08.0s), 10/10 VUs, 57173 complete and 0 interrupted iterations
+workload   [  40% ] 10 VUs  08.0s/20s
+
+running (09.0s), 10/10 VUs, 64518 complete and 0 interrupted iterations
+workload   [  45% ] 10 VUs  09.0s/20s
+
+running (10.0s), 10/10 VUs, 71392 complete and 0 interrupted iterations
+workload   [  50% ] 10 VUs  10.0s/20s
+
+running (11.0s), 10/10 VUs, 78524 complete and 0 interrupted iterations
+workload   [  55% ] 10 VUs  11.0s/20s
+
+running (12.0s), 10/10 VUs, 85780 complete and 0 interrupted iterations
+workload   [  60% ] 10 VUs  12.0s/20s
+
+running (13.0s), 10/10 VUs, 92263 complete and 0 interrupted iterations
+workload   [  65% ] 10 VUs  13.0s/20s
+
+running (14.0s), 10/10 VUs, 100081 complete and 0 interrupted iterations
+workload   [  70% ] 10 VUs  14.0s/20s
+
+running (15.0s), 10/10 VUs, 107194 complete and 0 interrupted iterations
+workload   [  75% ] 10 VUs  15.0s/20s
+
+running (16.0s), 10/10 VUs, 114600 complete and 0 interrupted iterations
+workload   [  80% ] 10 VUs  16.0s/20s
+
+running (17.0s), 10/10 VUs, 121385 complete and 0 interrupted iterations
+workload   [  85% ] 10 VUs  17.0s/20s
+
+running (18.0s), 10/10 VUs, 128650 complete and 0 interrupted iterations
+workload   [  90% ] 10 VUs  18.0s/20s
+
+running (19.0s), 10/10 VUs, 135915 complete and 0 interrupted iterations
+workload   [  95% ] 10 VUs  19.0s/20s
+
+running (20.0s), 10/10 VUs, 142557 complete and 0 interrupted iterations
+workload   [ 100% ] 10 VUs  20.0s/20s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 142596 out of 142596
+     data_received..................: 34 MB   1.7 MB/s
+     data_sent......................: 24 MB   1.2 MB/s
+     http_req_blocked...............: avg=1.8µs   min=583ns    med=959ns   max=2.53ms   p(90)=2.66µs  p(95)=4.25µs  p(99)=7.54µs  
+     http_req_connecting............: avg=11ns    min=0s       med=0s      max=292.83µs p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=1.34ms  min=225.58µs med=1.16ms  max=25.63ms  p(90)=2.01ms  p(95)=2.48ms  p(99)=4.27ms  
+       { expected_response:true }...: avg=1.34ms  min=225.58µs med=1.16ms  max=25.63ms  p(90)=2.01ms  p(95)=2.48ms  p(99)=4.27ms  
+     http_req_failed................: 0.00%   0 out of 142596
+     http_req_receiving.............: avg=24.78µs min=4.62µs   med=11.33µs max=11.2ms   p(90)=51.83µs p(95)=71.45µs p(99)=212.67µs
+     http_req_sending...............: avg=6.11µs  min=1.7µs    med=2.7µs   max=5.3ms    p(90)=8.45µs  p(95)=12.95µs p(99)=48.66µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=1.31ms  min=215.33µs med=1.14ms  max=25.58ms  p(90)=1.97ms  p(95)=2.42ms  p(99)=4.2ms   
+     http_reqs......................: 142596  7129.519376/s
+     iteration_duration.............: avg=1.39ms  min=250.33µs med=1.21ms  max=25.7ms   p(90)=2.08ms  p(95)=2.57ms  p(99)=4.38ms  
+     iterations.....................: 142596  7129.519376/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 10      min=10               max=10
+     vus_max........................: 10      min=10               max=10
+
+
+running (20.0s), 00/10 VUs, 142596 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 10 VUs  20s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-05-consumer.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-05-consumer.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-05-consumer-gateway.csv
+ Container gateway-perf-1796545041-74174-k6-run-c1f1831396a4 Creating 
+ Container gateway-perf-1796545041-74174-k6-run-c1f1831396a4 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 20 max VUs, 1m0s max duration (incl. graceful stop):
+              * workload: 20 looping VUs for 30s (gracefulStop: 30s)
+
+
+running (0m01.0s), 20/20 VUs, 4147 complete and 0 interrupted iterations
+workload   [   3% ] 20 VUs  01.0s/30s
+
+running (0m02.0s), 20/20 VUs, 8144 complete and 0 interrupted iterations
+workload   [   7% ] 20 VUs  02.0s/30s
+
+running (0m03.0s), 20/20 VUs, 12739 complete and 0 interrupted iterations
+workload   [  10% ] 20 VUs  03.0s/30s
+
+running (0m04.0s), 20/20 VUs, 15802 complete and 0 interrupted iterations
+workload   [  13% ] 20 VUs  04.0s/30s
+
+running (0m05.0s), 20/20 VUs, 19481 complete and 0 interrupted iterations
+workload   [  17% ] 20 VUs  05.0s/30s
+
+running (0m06.0s), 20/20 VUs, 23556 complete and 0 interrupted iterations
+workload   [  20% ] 20 VUs  06.0s/30s
+
+running (0m07.0s), 20/20 VUs, 28458 complete and 0 interrupted iterations
+workload   [  23% ] 20 VUs  07.0s/30s
+
+running (0m08.0s), 20/20 VUs, 32930 complete and 0 interrupted iterations
+workload   [  27% ] 20 VUs  08.0s/30s
+
+running (0m09.0s), 20/20 VUs, 37712 complete and 0 interrupted iterations
+workload   [  30% ] 20 VUs  09.0s/30s
+
+running (0m10.0s), 20/20 VUs, 41917 complete and 0 interrupted iterations
+workload   [  33% ] 20 VUs  10.0s/30s
+
+running (0m11.0s), 20/20 VUs, 46932 complete and 0 interrupted iterations
+workload   [  37% ] 20 VUs  11.0s/30s
+
+running (0m12.0s), 20/20 VUs, 50119 complete and 0 interrupted iterations
+workload   [  40% ] 20 VUs  12.0s/30s
+
+running (0m13.0s), 20/20 VUs, 54839 complete and 0 interrupted iterations
+workload   [  43% ] 20 VUs  13.0s/30s
+
+running (0m14.0s), 20/20 VUs, 58576 complete and 0 interrupted iterations
+workload   [  47% ] 20 VUs  14.0s/30s
+
+running (0m15.0s), 20/20 VUs, 62352 complete and 0 interrupted iterations
+workload   [  50% ] 20 VUs  15.0s/30s
+
+running (0m16.0s), 20/20 VUs, 66732 complete and 0 interrupted iterations
+workload   [  53% ] 20 VUs  16.0s/30s
+
+running (0m17.0s), 20/20 VUs, 71326 complete and 0 interrupted iterations
+workload   [  57% ] 20 VUs  17.0s/30s
+
+running (0m18.0s), 20/20 VUs, 76349 complete and 0 interrupted iterations
+workload   [  60% ] 20 VUs  18.0s/30s
+
+running (0m19.0s), 20/20 VUs, 80794 complete and 0 interrupted iterations
+workload   [  63% ] 20 VUs  19.0s/30s
+
+running (0m20.0s), 20/20 VUs, 85544 complete and 0 interrupted iterations
+workload   [  67% ] 20 VUs  20.0s/30s
+
+running (0m21.0s), 20/20 VUs, 90634 complete and 0 interrupted iterations
+workload   [  70% ] 20 VUs  21.0s/30s
+
+running (0m22.0s), 20/20 VUs, 94878 complete and 0 interrupted iterations
+workload   [  73% ] 20 VUs  22.0s/30s
+
+running (0m23.0s), 20/20 VUs, 99280 complete and 0 interrupted iterations
+workload   [  77% ] 20 VUs  23.0s/30s
+
+running (0m24.0s), 20/20 VUs, 103953 complete and 0 interrupted iterations
+workload   [  80% ] 20 VUs  24.0s/30s
+
+running (0m25.0s), 20/20 VUs, 108520 complete and 0 interrupted iterations
+workload   [  83% ] 20 VUs  25.0s/30s
+
+running (0m26.0s), 20/20 VUs, 113101 complete and 0 interrupted iterations
+workload   [  87% ] 20 VUs  26.0s/30s
+
+running (0m27.0s), 20/20 VUs, 116260 complete and 0 interrupted iterations
+workload   [  90% ] 20 VUs  27.0s/30s
+
+running (0m28.0s), 20/20 VUs, 121202 complete and 0 interrupted iterations
+workload   [  93% ] 20 VUs  28.0s/30s
+
+running (0m29.0s), 20/20 VUs, 126128 complete and 0 interrupted iterations
+workload   [  97% ] 20 VUs  29.0s/30s
+
+running (0m30.0s), 20/20 VUs, 130850 complete and 0 interrupted iterations
+workload   [ 100% ] 20 VUs  30.0s/30s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 130879 out of 130879
+     data_received..................: 32 MB   1.1 MB/s
+     data_sent......................: 22 MB   741 kB/s
+     http_req_blocked...............: avg=2.62µs  min=542ns    med=1.12µs  max=4.47ms   p(90)=3.95µs  p(95)=5µs     p(99)=9.95µs  
+     http_req_connecting............: avg=45ns    min=0s       med=0s      max=578µs    p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=4.49ms  min=224.95µs med=3.13ms  max=194.77ms p(90)=8.57ms  p(95)=14.1ms  p(99)=23.32ms 
+       { expected_response:true }...: avg=4.49ms  min=224.95µs med=3.13ms  max=194.77ms p(90)=8.57ms  p(95)=14.1ms  p(99)=23.32ms 
+     http_req_failed................: 0.00%   0 out of 130879
+     http_req_receiving.............: avg=37.61µs min=4.7µs    med=13.54µs max=21.71ms  p(90)=59.62µs p(95)=90.08µs p(99)=427.09µs
+     http_req_sending...............: avg=9.74µs  min=1.75µs   med=3.37µs  max=7.93ms   p(90)=12.5µs  p(95)=16.58µs p(99)=68.9µs  
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=4.44ms  min=214.25µs med=3.08ms  max=194.68ms p(90)=8.49ms  p(95)=14.03ms p(99)=23.25ms 
+     http_reqs......................: 130879  4360.710206/s
+     iteration_duration.............: avg=4.57ms  min=252.66µs med=3.2ms   max=194.99ms p(90)=8.7ms   p(95)=14.2ms  p(99)=23.51ms 
+     iterations.....................: 130879  4360.710206/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 20      min=20               max=20
+     vus_max........................: 20      min=20               max=20
+
+
+running (0m30.0s), 00/20 VUs, 130879 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 20 VUs  30s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-06-multi-tenant.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-06-multi-tenant.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-06-multi-tenant-gateway.csv
+ Container gateway-perf-1796545041-74174-k6-run-4304442d3e4e Creating 
+ Container gateway-perf-1796545041-74174-k6-run-4304442d3e4e Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 55s max duration (incl. graceful stop):
+              * workload: Up to 50 looping VUs for 50s over 5 stages (gracefulRampDown: 5s, gracefulStop: 30s)
+
+
+running (01.0s), 00/50 VUs, 0 complete and 0 interrupted iterations
+workload   [   2% ] 00/50 VUs  01.0s/50.0s
+
+running (02.0s), 01/50 VUs, 70 complete and 0 interrupted iterations
+workload   [   4% ] 01/50 VUs  02.0s/50.0s
+
+running (03.0s), 02/50 VUs, 229 complete and 0 interrupted iterations
+workload   [   6% ] 02/50 VUs  03.0s/50.0s
+
+running (04.0s), 03/50 VUs, 459 complete and 0 interrupted iterations
+workload   [   8% ] 03/50 VUs  04.0s/50.0s
+
+running (05.0s), 04/50 VUs, 775 complete and 0 interrupted iterations
+workload   [  10% ] 04/50 VUs  05.0s/50.0s
+
+running (06.0s), 05/50 VUs, 1159 complete and 0 interrupted iterations
+workload   [  12% ] 05/50 VUs  06.0s/50.0s
+
+running (07.0s), 06/50 VUs, 1649 complete and 0 interrupted iterations
+workload   [  14% ] 06/50 VUs  07.0s/50.0s
+
+running (08.0s), 07/50 VUs, 2210 complete and 0 interrupted iterations
+workload   [  16% ] 07/50 VUs  08.0s/50.0s
+
+running (09.0s), 08/50 VUs, 2849 complete and 0 interrupted iterations
+workload   [  18% ] 08/50 VUs  09.0s/50.0s
+
+running (10.0s), 09/50 VUs, 3580 complete and 0 interrupted iterations
+workload   [  20% ] 09/50 VUs  10.0s/50.0s
+
+running (11.0s), 11/50 VUs, 4346 complete and 0 interrupted iterations
+workload   [  22% ] 11/50 VUs  11.0s/50.0s
+
+running (12.0s), 12/50 VUs, 5305 complete and 0 interrupted iterations
+workload   [  24% ] 12/50 VUs  12.0s/50.0s
+
+running (13.0s), 14/50 VUs, 6399 complete and 0 interrupted iterations
+workload   [  26% ] 14/50 VUs  13.0s/50.0s
+
+running (14.0s), 15/50 VUs, 7597 complete and 0 interrupted iterations
+workload   [  28% ] 15/50 VUs  14.0s/50.0s
+
+running (15.0s), 17/50 VUs, 8931 complete and 0 interrupted iterations
+workload   [  30% ] 17/50 VUs  15.0s/50.0s
+
+running (16.0s), 18/50 VUs, 10382 complete and 0 interrupted iterations
+workload   [  32% ] 18/50 VUs  16.0s/50.0s
+
+running (17.0s), 20/50 VUs, 11936 complete and 0 interrupted iterations
+workload   [  34% ] 20/50 VUs  17.0s/50.0s
+
+running (18.0s), 21/50 VUs, 13588 complete and 0 interrupted iterations
+workload   [  36% ] 21/50 VUs  18.0s/50.0s
+
+running (19.0s), 23/50 VUs, 15390 complete and 0 interrupted iterations
+workload   [  38% ] 23/50 VUs  19.0s/50.0s
+
+running (20.0s), 24/50 VUs, 17279 complete and 0 interrupted iterations
+workload   [  40% ] 24/50 VUs  20.0s/50.0s
+
+running (21.0s), 27/50 VUs, 19326 complete and 0 interrupted iterations
+workload   [  42% ] 27/50 VUs  21.0s/50.0s
+
+running (22.0s), 29/50 VUs, 21586 complete and 0 interrupted iterations
+workload   [  44% ] 29/50 VUs  22.0s/50.0s
+
+running (23.0s), 32/50 VUs, 24021 complete and 0 interrupted iterations
+workload   [  46% ] 32/50 VUs  23.0s/50.0s
+
+running (24.0s), 34/50 VUs, 26564 complete and 0 interrupted iterations
+workload   [  48% ] 34/50 VUs  24.0s/50.0s
+
+running (25.0s), 37/50 VUs, 28256 complete and 0 interrupted iterations
+workload   [  50% ] 37/50 VUs  25.0s/50.0s
+
+running (26.0s), 39/50 VUs, 29926 complete and 0 interrupted iterations
+workload   [  52% ] 39/50 VUs  26.0s/50.0s
+
+running (27.0s), 42/50 VUs, 31489 complete and 0 interrupted iterations
+workload   [  54% ] 42/50 VUs  27.0s/50.0s
+
+running (28.0s), 44/50 VUs, 33310 complete and 0 interrupted iterations
+workload   [  56% ] 44/50 VUs  28.0s/50.0s
+
+running (29.0s), 47/50 VUs, 35199 complete and 0 interrupted iterations
+workload   [  58% ] 47/50 VUs  29.0s/50.0s
+
+running (30.0s), 49/50 VUs, 37060 complete and 0 interrupted iterations
+workload   [  60% ] 49/50 VUs  30.0s/50.0s
+
+running (31.0s), 50/50 VUs, 38876 complete and 0 interrupted iterations
+workload   [  62% ] 50/50 VUs  31.0s/50.0s
+
+running (32.0s), 50/50 VUs, 40602 complete and 0 interrupted iterations
+workload   [  64% ] 50/50 VUs  32.0s/50.0s
+
+running (33.0s), 50/50 VUs, 42223 complete and 0 interrupted iterations
+workload   [  66% ] 50/50 VUs  33.0s/50.0s
+
+running (34.0s), 50/50 VUs, 43592 complete and 0 interrupted iterations
+workload   [  68% ] 50/50 VUs  34.0s/50.0s
+
+running (35.0s), 50/50 VUs, 45312 complete and 0 interrupted iterations
+workload   [  70% ] 50/50 VUs  35.0s/50.0s
+
+running (36.0s), 50/50 VUs, 47194 complete and 0 interrupted iterations
+workload   [  72% ] 50/50 VUs  36.0s/50.0s
+
+running (37.0s), 50/50 VUs, 49082 complete and 0 interrupted iterations
+workload   [  74% ] 50/50 VUs  37.0s/50.0s
+
+running (38.0s), 50/50 VUs, 50763 complete and 0 interrupted iterations
+workload   [  76% ] 50/50 VUs  38.0s/50.0s
+
+running (39.0s), 50/50 VUs, 52644 complete and 0 interrupted iterations
+workload   [  78% ] 50/50 VUs  39.0s/50.0s
+
+running (40.0s), 50/50 VUs, 54676 complete and 0 interrupted iterations
+workload   [  80% ] 50/50 VUs  40.0s/50.0s
+
+running (41.0s), 46/50 VUs, 56395 complete and 0 interrupted iterations
+workload   [  82% ] 46/50 VUs  41.0s/50.0s
+
+running (42.0s), 41/50 VUs, 58225 complete and 0 interrupted iterations
+workload   [  84% ] 41/50 VUs  42.0s/50.0s
+
+running (43.0s), 36/50 VUs, 59408 complete and 0 interrupted iterations
+workload   [  86% ] 36/50 VUs  43.0s/50.0s
+
+running (44.0s), 31/50 VUs, 61095 complete and 0 interrupted iterations
+workload   [  88% ] 31/50 VUs  44.0s/50.0s
+
+running (45.0s), 26/50 VUs, 63069 complete and 0 interrupted iterations
+workload   [  90% ] 26/50 VUs  45.0s/50.0s
+
+running (46.0s), 21/50 VUs, 64788 complete and 0 interrupted iterations
+workload   [  92% ] 21/50 VUs  46.0s/50.0s
+
+running (47.0s), 16/50 VUs, 66212 complete and 0 interrupted iterations
+workload   [  94% ] 16/50 VUs  47.0s/50.0s
+
+running (48.0s), 11/50 VUs, 67312 complete and 0 interrupted iterations
+workload   [  96% ] 11/50 VUs  48.0s/50.0s
+
+running (49.0s), 06/50 VUs, 67995 complete and 0 interrupted iterations
+workload   [  98% ] 06/50 VUs  49.0s/50.0s
+
+running (50.0s), 01/50 VUs, 68251 complete and 0 interrupted iterations
+workload   [ 100% ] 01/50 VUs  50.0s/50.0s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 68252 out of 68252
+     data_received..................: 13 MB   258 kB/s
+     data_sent......................: 12 MB   244 kB/s
+     http_req_blocked...............: avg=3.16µs  min=541ns   med=1.5µs   max=5.76ms   p(90)=4.33µs  p(95)=5.66µs   p(99)=12.12µs 
+     http_req_connecting............: avg=146ns   min=0s      med=0s      max=1.68ms   p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_duration..............: avg=19.52ms min=10.48ms med=14.37ms max=375.78ms p(90)=33.29ms p(95)=43.71ms  p(99)=70.67ms 
+       { expected_response:true }...: avg=19.52ms min=10.48ms med=14.37ms max=375.78ms p(90)=33.29ms p(95)=43.71ms  p(99)=70.67ms 
+     http_req_failed................: 0.00%   0 out of 68252
+     http_req_receiving.............: avg=46.89µs min=5.62µs  med=19.29µs max=22.89ms  p(90)=72.37µs p(95)=105.72µs p(99)=383.91µs
+     http_req_sending...............: avg=11.17µs min=1.79µs  med=4.5µs   max=20.74ms  p(90)=13.66µs p(95)=19.29µs  p(99)=60.93µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s       p(99)=0s      
+     http_req_waiting...............: avg=19.47ms min=10.46ms med=14.32ms max=375.63ms p(90)=33.21ms p(95)=43.62ms  p(99)=70.56ms 
+     http_reqs......................: 68252   1365.148686/s
+     iteration_duration.............: avg=19.63ms min=10.54ms med=14.47ms max=375.87ms p(90)=33.45ms p(95)=43.88ms  p(99)=71.1ms  
+     iterations.....................: 68252   1365.148686/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 1       min=0              max=50
+     vus_max........................: 50      min=50             max=50
+
+
+running (50.0s), 00/50 VUs, 68252 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 00/50 VUs  50s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-07-ramp.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-07-ramp.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-07-ramp-gateway.csv
+ Container gateway-perf-1796545041-74174-k6-run-fdf43575573a Creating 
+ Container gateway-perf-1796545041-74174-k6-run-fdf43575573a Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 20 max VUs, 1m30s max duration (incl. graceful stop):
+              * workload: 20 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+running (0m01.0s), 20/20 VUs, 3839 complete and 0 interrupted iterations
+workload   [   2% ] 20 VUs  0m01.0s/1m0s
+
+running (0m02.0s), 20/20 VUs, 8645 complete and 0 interrupted iterations
+workload   [   3% ] 20 VUs  0m02.0s/1m0s
+
+running (0m03.0s), 20/20 VUs, 13429 complete and 0 interrupted iterations
+workload   [   5% ] 20 VUs  0m03.0s/1m0s
+
+running (0m04.0s), 20/20 VUs, 17289 complete and 0 interrupted iterations
+workload   [   7% ] 20 VUs  0m04.0s/1m0s
+
+running (0m05.0s), 20/20 VUs, 21351 complete and 0 interrupted iterations
+workload   [   8% ] 20 VUs  0m05.0s/1m0s
+
+running (0m06.0s), 20/20 VUs, 26460 complete and 0 interrupted iterations
+workload   [  10% ] 20 VUs  0m06.0s/1m0s
+
+running (0m07.0s), 20/20 VUs, 31161 complete and 0 interrupted iterations
+workload   [  12% ] 20 VUs  0m07.0s/1m0s
+
+running (0m08.0s), 20/20 VUs, 35137 complete and 0 interrupted iterations
+workload   [  13% ] 20 VUs  0m08.0s/1m0s
+
+running (0m09.0s), 20/20 VUs, 39317 complete and 0 interrupted iterations
+workload   [  15% ] 20 VUs  0m09.0s/1m0s
+
+running (0m10.0s), 20/20 VUs, 42966 complete and 0 interrupted iterations
+workload   [  17% ] 20 VUs  0m10.0s/1m0s
+
+running (0m11.0s), 20/20 VUs, 47413 complete and 0 interrupted iterations
+workload   [  18% ] 20 VUs  0m11.0s/1m0s
+
+running (0m12.0s), 20/20 VUs, 52523 complete and 0 interrupted iterations
+workload   [  20% ] 20 VUs  0m12.0s/1m0s
+
+running (0m13.0s), 20/20 VUs, 57098 complete and 0 interrupted iterations
+workload   [  22% ] 20 VUs  0m13.0s/1m0s
+
+running (0m14.0s), 20/20 VUs, 62413 complete and 0 interrupted iterations
+workload   [  23% ] 20 VUs  0m14.0s/1m0s
+
+running (0m15.0s), 20/20 VUs, 67276 complete and 0 interrupted iterations
+workload   [  25% ] 20 VUs  0m15.0s/1m0s
+
+running (0m16.0s), 20/20 VUs, 72404 complete and 0 interrupted iterations
+workload   [  27% ] 20 VUs  0m16.0s/1m0s
+
+running (0m17.0s), 20/20 VUs, 77378 complete and 0 interrupted iterations
+workload   [  28% ] 20 VUs  0m17.0s/1m0s
+
+running (0m18.0s), 20/20 VUs, 82571 complete and 0 interrupted iterations
+workload   [  30% ] 20 VUs  0m18.0s/1m0s
+
+running (0m19.0s), 20/20 VUs, 87421 complete and 0 interrupted iterations
+workload   [  32% ] 20 VUs  0m19.0s/1m0s
+
+running (0m20.0s), 20/20 VUs, 92306 complete and 0 interrupted iterations
+workload   [  33% ] 20 VUs  0m20.0s/1m0s
+
+running (0m21.0s), 20/20 VUs, 97075 complete and 0 interrupted iterations
+workload   [  35% ] 20 VUs  0m21.0s/1m0s
+
+running (0m22.0s), 20/20 VUs, 102307 complete and 0 interrupted iterations
+workload   [  37% ] 20 VUs  0m22.0s/1m0s
+
+running (0m23.0s), 20/20 VUs, 107175 complete and 0 interrupted iterations
+workload   [  38% ] 20 VUs  0m23.0s/1m0s
+
+running (0m24.0s), 20/20 VUs, 112336 complete and 0 interrupted iterations
+workload   [  40% ] 20 VUs  0m24.0s/1m0s
+
+running (0m25.0s), 20/20 VUs, 116569 complete and 0 interrupted iterations
+workload   [  42% ] 20 VUs  0m25.0s/1m0s
+
+running (0m26.0s), 20/20 VUs, 121617 complete and 0 interrupted iterations
+workload   [  43% ] 20 VUs  0m26.0s/1m0s
+
+running (0m27.0s), 20/20 VUs, 126280 complete and 0 interrupted iterations
+workload   [  45% ] 20 VUs  0m27.0s/1m0s
+
+running (0m28.0s), 20/20 VUs, 131251 complete and 0 interrupted iterations
+workload   [  47% ] 20 VUs  0m28.0s/1m0s
+
+running (0m29.0s), 20/20 VUs, 135577 complete and 0 interrupted iterations
+workload   [  48% ] 20 VUs  0m29.0s/1m0s
+
+running (0m30.0s), 20/20 VUs, 140091 complete and 0 interrupted iterations
+workload   [  50% ] 20 VUs  0m30.0s/1m0s
+
+running (0m31.0s), 20/20 VUs, 144569 complete and 0 interrupted iterations
+workload   [  52% ] 20 VUs  0m31.0s/1m0s
+
+running (0m32.0s), 20/20 VUs, 149683 complete and 0 interrupted iterations
+workload   [  53% ] 20 VUs  0m32.0s/1m0s
+
+running (0m33.0s), 20/20 VUs, 154722 complete and 0 interrupted iterations
+workload   [  55% ] 20 VUs  0m33.0s/1m0s
+
+running (0m34.0s), 20/20 VUs, 159505 complete and 0 interrupted iterations
+workload   [  57% ] 20 VUs  0m34.0s/1m0s
+
+running (0m35.0s), 20/20 VUs, 164491 complete and 0 interrupted iterations
+workload   [  58% ] 20 VUs  0m35.0s/1m0s
+
+running (0m36.0s), 20/20 VUs, 168867 complete and 0 interrupted iterations
+workload   [  60% ] 20 VUs  0m36.0s/1m0s
+
+running (0m37.0s), 20/20 VUs, 173824 complete and 0 interrupted iterations
+workload   [  62% ] 20 VUs  0m37.0s/1m0s
+
+running (0m38.0s), 20/20 VUs, 178517 complete and 0 interrupted iterations
+workload   [  63% ] 20 VUs  0m38.0s/1m0s
+
+running (0m39.0s), 20/20 VUs, 183404 complete and 0 interrupted iterations
+workload   [  65% ] 20 VUs  0m39.0s/1m0s
+
+running (0m40.0s), 20/20 VUs, 187739 complete and 0 interrupted iterations
+workload   [  67% ] 20 VUs  0m40.0s/1m0s
+
+running (0m41.0s), 20/20 VUs, 191219 complete and 0 interrupted iterations
+workload   [  68% ] 20 VUs  0m41.0s/1m0s
+
+running (0m42.0s), 20/20 VUs, 196391 complete and 0 interrupted iterations
+workload   [  70% ] 20 VUs  0m42.0s/1m0s
+
+running (0m43.0s), 20/20 VUs, 200643 complete and 0 interrupted iterations
+workload   [  72% ] 20 VUs  0m43.0s/1m0s
+
+running (0m44.0s), 20/20 VUs, 204493 complete and 0 interrupted iterations
+workload   [  73% ] 20 VUs  0m44.0s/1m0s
+
+running (0m45.0s), 20/20 VUs, 209026 complete and 0 interrupted iterations
+workload   [  75% ] 20 VUs  0m45.0s/1m0s
+
+running (0m46.0s), 20/20 VUs, 213998 complete and 0 interrupted iterations
+workload   [  77% ] 20 VUs  0m46.0s/1m0s
+
+running (0m47.0s), 20/20 VUs, 219103 complete and 0 interrupted iterations
+workload   [  78% ] 20 VUs  0m47.0s/1m0s
+
+running (0m48.0s), 20/20 VUs, 224128 complete and 0 interrupted iterations
+workload   [  80% ] 20 VUs  0m48.0s/1m0s
+
+running (0m49.0s), 20/20 VUs, 228980 complete and 0 interrupted iterations
+workload   [  82% ] 20 VUs  0m49.0s/1m0s
+
+running (0m50.0s), 20/20 VUs, 234034 complete and 0 interrupted iterations
+workload   [  83% ] 20 VUs  0m50.0s/1m0s
+
+running (0m51.0s), 20/20 VUs, 238956 complete and 0 interrupted iterations
+workload   [  85% ] 20 VUs  0m51.0s/1m0s
+
+running (0m52.0s), 20/20 VUs, 242775 complete and 0 interrupted iterations
+workload   [  87% ] 20 VUs  0m52.0s/1m0s
+
+running (0m53.0s), 20/20 VUs, 247552 complete and 0 interrupted iterations
+workload   [  88% ] 20 VUs  0m53.0s/1m0s
+
+running (0m54.0s), 20/20 VUs, 251889 complete and 0 interrupted iterations
+workload   [  90% ] 20 VUs  0m54.0s/1m0s
+
+running (0m55.0s), 20/20 VUs, 256402 complete and 0 interrupted iterations
+workload   [  92% ] 20 VUs  0m55.0s/1m0s
+
+running (0m56.0s), 20/20 VUs, 260639 complete and 0 interrupted iterations
+workload   [  93% ] 20 VUs  0m56.0s/1m0s
+
+running (0m57.0s), 20/20 VUs, 263469 complete and 0 interrupted iterations
+workload   [  95% ] 20 VUs  0m57.0s/1m0s
+
+running (0m58.0s), 20/20 VUs, 267535 complete and 0 interrupted iterations
+workload   [  97% ] 20 VUs  0m58.0s/1m0s
+
+running (0m59.0s), 20/20 VUs, 271435 complete and 0 interrupted iterations
+workload   [  98% ] 20 VUs  0m59.0s/1m0s
+
+running (1m00.0s), 20/20 VUs, 275206 complete and 0 interrupted iterations
+workload   [ 100% ] 20 VUs  1m00.0s/1m0s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 275240 out of 275240
+     data_received..................: 66 MB   1.1 MB/s
+     data_sent......................: 47 MB   780 kB/s
+     http_req_blocked...............: avg=2.48µs  min=541ns    med=1.12µs  max=5.28ms   p(90)=4µs     p(95)=5µs     p(99)=9.66µs  
+     http_req_connecting............: avg=24ns    min=0s       med=0s      max=1.9ms    p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=4.27ms  min=216.2µs  med=3.01ms  max=125.09ms p(90)=7.87ms  p(95)=13.39ms p(99)=22.5ms  
+       { expected_response:true }...: avg=4.27ms  min=216.2µs  med=3.01ms  max=125.09ms p(90)=7.87ms  p(95)=13.39ms p(99)=22.5ms  
+     http_req_failed................: 0.00%   0 out of 275240
+     http_req_receiving.............: avg=35.86µs min=4.29µs   med=13.91µs max=11.46ms  p(90)=59.54µs p(95)=89.37µs p(99)=378.68µs
+     http_req_sending...............: avg=9.16µs  min=1.7µs    med=3.45µs  max=11.15ms  p(90)=12.62µs p(95)=16.62µs p(99)=67.35µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=4.22ms  min=197.66µs med=2.97ms  max=125.07ms p(90)=7.8ms   p(95)=13.34ms p(99)=22.41ms 
+     http_reqs......................: 275240  4586.007534/s
+     iteration_duration.............: avg=4.35ms  min=240.79µs med=3.08ms  max=125.13ms p(90)=7.99ms  p(95)=13.49ms p(99)=22.61ms 
+     iterations.....................: 275240  4586.007534/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 20      min=20               max=20
+     vus_max........................: 20      min=20               max=20
+
+
+running (1m00.0s), 00/20 VUs, 275240 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 20 VUs  1m0s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-08-sustained.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-08-sustained.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-08-sustained-gateway.csv
+ Container gateway-perf-1796545041-74174-k6-run-c6e2f5122f14 Creating 
+ Container gateway-perf-1796545041-74174-k6-run-c6e2f5122f14 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 45s max duration (incl. graceful stop):
+              * workload: 1 looping VUs for 15s (gracefulStop: 30s)
+
+
+running (01.0s), 1/1 VUs, 1849 complete and 0 interrupted iterations
+workload   [   7% ] 1 VUs  01.0s/15s
+
+running (02.0s), 1/1 VUs, 3879 complete and 0 interrupted iterations
+workload   [  13% ] 1 VUs  02.0s/15s
+
+running (03.0s), 1/1 VUs, 5700 complete and 0 interrupted iterations
+workload   [  20% ] 1 VUs  03.0s/15s
+
+running (04.0s), 1/1 VUs, 7563 complete and 0 interrupted iterations
+workload   [  27% ] 1 VUs  04.0s/15s
+
+running (05.0s), 1/1 VUs, 9599 complete and 0 interrupted iterations
+workload   [  33% ] 1 VUs  05.0s/15s
+
+running (06.0s), 1/1 VUs, 11717 complete and 0 interrupted iterations
+workload   [  40% ] 1 VUs  06.0s/15s
+
+running (07.0s), 1/1 VUs, 13847 complete and 0 interrupted iterations
+workload   [  47% ] 1 VUs  07.0s/15s
+
+running (08.0s), 1/1 VUs, 16015 complete and 0 interrupted iterations
+workload   [  53% ] 1 VUs  08.0s/15s
+
+running (09.0s), 1/1 VUs, 18130 complete and 0 interrupted iterations
+workload   [  60% ] 1 VUs  09.0s/15s
+
+running (10.0s), 1/1 VUs, 20341 complete and 0 interrupted iterations
+workload   [  67% ] 1 VUs  10.0s/15s
+
+running (11.0s), 1/1 VUs, 21856 complete and 0 interrupted iterations
+workload   [  73% ] 1 VUs  11.0s/15s
+
+running (12.0s), 1/1 VUs, 23895 complete and 0 interrupted iterations
+workload   [  80% ] 1 VUs  12.0s/15s
+
+running (13.0s), 1/1 VUs, 26122 complete and 0 interrupted iterations
+workload   [  87% ] 1 VUs  13.0s/15s
+
+running (14.0s), 1/1 VUs, 28239 complete and 0 interrupted iterations
+workload   [  93% ] 1 VUs  14.0s/15s
+
+running (15.0s), 1/1 VUs, 30419 complete and 0 interrupted iterations
+workload   [ 100% ] 1 VUs  15.0s/15s
+
+     ✓ response status is expected
+
+   ✓ checks............................: 100.00% 30421 out of 30421
+     data_received.....................: 7.7 MB  513 kB/s
+     data_sent.........................: 5.4 MB  361 kB/s
+   ✓ expected_rate_limited_responses...: 30416   2027.711953/s
+     http_req_blocked..................: avg=1.38µs   min=750ns    med=1.04µs   max=1.02ms   p(90)=1.79µs   p(95)=2.37µs   p(99)=4.95µs  
+     http_req_connecting...............: avg=12ns     min=0s       med=0s       max=386.16µs p(90)=0s       p(95)=0s       p(99)=0s      
+     http_req_duration.................: avg=445.17µs min=159.04µs med=396.41µs max=12.85ms  p(90)=537.75µs p(95)=670.5µs  p(99)=1.18ms  
+       { expected_response:true }......: avg=445.17µs min=159.04µs med=396.41µs max=12.85ms  p(90)=537.75µs p(95)=670.5µs  p(99)=1.18ms  
+     http_req_failed...................: 0.00%   0 out of 30421
+     http_req_receiving................: avg=22.01µs  min=7.04µs   med=16.29µs  max=2.68ms   p(90)=34.62µs  p(95)=50µs     p(99)=101.66µs
+     http_req_sending..................: avg=3.82µs   min=2.16µs   med=2.83µs   max=1.4ms    p(90)=4.54µs   p(95)=6.08µs   p(99)=16.79µs 
+     http_req_tls_handshaking..........: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
+     http_req_waiting..................: avg=419.33µs min=149.83µs med=374.87µs max=12.77ms  p(90)=503.58µs p(95)=625.5µs  p(99)=1.09ms  
+     http_reqs.........................: 30421   2028.045283/s
+     iteration_duration................: avg=489µs    min=183.75µs med=433.7µs  max=13.07ms  p(90)=594.66µs p(95)=744.75µs p(99)=1.33ms  
+     iterations........................: 30421   2028.045283/s
+   ✓ unexpected_http_responses.........: 0       0/s
+     vus...............................: 1       min=1              max=1
+     vus_max...........................: 1       min=1              max=1
+
+
+running (15.0s), 0/1 VUs, 30421 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 1 VUs  15s
+Saved /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-09-rate-limit.json, /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-09-rate-limit.log, and /Users/namta/dev/multi-tenant-api-gateway-release-fix/docs/verification/performance-results/render-identity-full/20261206T081721Z-74174-09-rate-limit-limited-gateway.csv

@@ -9,15 +9,15 @@
 - Resumed `chore/verification-portfolio-readiness` from `7ef7e4b7b6b708720b5db715b2c39941257c7570`. The original checkout and its untracked files were preserved; verification and release work took place in the dedicated worktree.
 - Refreshed remotes immediately before committing: `origin/main` remained at `7ef7e4b7b6b708720b5db715b2c39941257c7570`, equal to the branch base; no upstream commit needed integration.
 - Before additional implementation, recomputed the report's original backend/performance fingerprint exactly: `0665213a15de720f2377439c219375f29ce5e4d01bdb52c3e1f6d3b0838f8eeb`. This confirms the originally tested source snapshot matched the report.
-- Final implementation fingerprint: `1356523640faf5df7aaa566b3ebbc3bda66c6ecfdd57186c766c2cd8954b9b57`. The deterministic command hashes backend Go/modules/Dockerfiles, frontend TS/TSX/MJS/JSON/HTML (excluding `node_modules` and `dist`), performance harness files, the CI/deployment workflows, and Render service descriptor; documentation and test-result artifacts are not part of the fingerprint.
+- PR #6 pre-follow-up source fingerprint: `1356523640faf5df7aaa566b3ebbc3bda66c6ecfdd57186c766c2cd8954b9b57`. Final follow-up source fingerprint: `5bbbe589d9806b3499c0f0b25476fe451ffbc4494b3fd9948c00294573a1bbb0`. The deterministic command hashes backend Go/modules/Dockerfiles, frontend TS/TSX/MJS/JSON/HTML (excluding `node_modules` and `dist`), performance harness files, the CI/deployment workflows, and Render service descriptor; documentation and result artifacts are not part of the fingerprint.
 - Reviewed all inherited changes against this report. Confirmed: untrusted tenant-metric headers are removed before auth; tenant/admin creation is transactional; Redis `INCR` repairs missing TTL; status logging preserves `http.Flusher` via `Unwrap`. Reviewed corresponding regression/integration tests, performance harness and workflows. No live credentials or unrelated production-data changes were found in the reviewed patch.
 - Credential audit: removed the public login form's hardcoded sample email/password defaults; no live account association was verified. A local browser check confirmed the email/password fields start blank. `.env.example` and backend config retain synthetic local bootstrap values. `config.Load` rejects bootstrap when `ENVIRONMENT` is staging/production, and the checked-in Render staging blueprint explicitly disables it. Live provider settings were unavailable, so the actual service bootstrap setting remains unverified.
 
 ### Build identity changes
 
-- Backend build uses Render's source commit as a Go linker value; `GET /version` returns only `{"commit":"…"}` and falls back to `unknown`.
+- The Dockerfile supports embedding a supplied `RENDER_GIT_COMMIT` build argument in the Go binary. The first Render artifact returned `{"commit":"unknown"}`; local build-argument validation did not prove that Render supplies its reserved system value to Docker `ARG`. The backend now prefers Render's documented runtime `RENDER_GIT_COMMIT`, then the embedded value, then `unknown`, and exposes only that commit value.
 - Frontend deployment build writes `dist/version.json` from Cloudflare Pages' build-provided `CF_PAGES_COMMIT_SHA`; local builds without it record `unknown`.
-- Verified the endpoint's JSON contract and fallback in Go tests; built the real backend Dockerfile with a synthetic SHA and confirmed it was embedded. Built the frontend in a temporary copy with a synthetic Pages SHA and confirmed the generated static JSON. These checks validate build wiring, not an actual provider deployment.
+- Go tests verify the endpoint contract and fallback; local Dockerfile builds with a synthetic SHA confirmed linker injection, and a temporary frontend build confirmed static Pages metadata. The post-merge Render probe returned `unknown`, so the runtime provider-value fallback is being separately verified; no build-hook success is treated as artifact identity.
 - The backend deploy hook passes the successful CI source SHA as Render's `ref` (manual dispatch uses the selected workflow SHA). Cloudflare Pages build branch and hook configuration are external to this repository; see [`provider-build-mechanisms.md`](provider-build-mechanisms.md).
 
 ### Final local verification
@@ -43,6 +43,32 @@ Run `20261206T071256Z-64940`, measured 2026-12-06 with the repository's isolated
 | Rate limit | 1 VU × 15s | 23,347 / 1,556 req/s | 0.51 ms | 0.96 ms | 1.58 ms |
 
 The rate-limit scenario produced 23,337 expected HTTP 429 responses; remaining responses were permitted requests. Sampled gateway container peaks were 346.25% CPU / 39.33 MiB during ramp (21 samples), 137.20% / 40.07 MiB during sustained (25 samples), and 57.65% / 12.59 MiB during rate-limit (7 samples); CPU can exceed 100% across cores. The sustained scenario's maximum observed request duration was 2,586 ms despite a 30.67 ms p99. These are isolated local measurements, not production capacity or a capacity guarantee. Historical run `20261205T161851Z-10161` remains intact in the earlier sections and must not be conflated with these rerun results.
+### Follow-up verification after Render identity correction (2026-12-06)
+
+The follow-up branch is based on merged `main` SHA `9fe368940c2c7135ae78b92f0523ab289ad0b635`; its source fingerprint is `5bbbe589d9806b3499c0f0b25476fe451ffbc4494b3fd9948c00294573a1bbb0`. The change resolves backend identity from Render's documented runtime `RENDER_GIT_COMMIT`, then the embedded build value, then `unknown`; no request-path or database behavior changed.
+
+- Go 1.25.0 (`darwin/arm64`): full `go test -json -count=1 ./...` passed 68 test nodes (36 top-level and 32 subtests), with 4 opt-in integration tests skipped and 0 failures, across 23 test files. Four PostgreSQL/Redis regressions passed separately against disposable PostgreSQL 16 and Redis 7.
+- `go test -race -count=1 ./...`, `go vet ./...`, and `go build ./...` passed. Statement coverage: 37.6%.
+- Frontend `npm ci`, `npm test` (2/2), and `npm run build` passed on Node 24.2.0. A synthetic Cloudflare Pages SHA was verified in generated `dist/version.json`. CI's Node 20 build is recorded in the PR workflow.
+- Root and performance Compose configurations validated. Smoke profile `20261206T081514Z-73710` completed all seven scenarios: 92,553 requests/checks, 0 failed checks, 0 unexpected responses.
+
+The follow-up full profile `20261206T081721Z-74174` used the isolated Docker/k6 harness on Darwin 27 arm64 (8 logical CPUs, 16 GiB host memory; Docker Engine 29.7.2, Compose 5.5.0, about 7.65 GiB available to containers, k6 0.56.0). All 696,497 checks passed with 0 unexpected responses; 30,416 HTTP 429s were expected in the rate-limit scenario. Latency values are milliseconds.
+
+| Scenario | Workload | Requests / req/s | p50 | p95 | p99 |
+|---|---|---:|---:|---:|---:|
+| Direct upstream (2 runs) | 10 VUs × 15s | 12,370–12,376 / 824.4–824.6 | 11.53–11.65 | 13.40–13.84 | 18.28–18.38 |
+| Gateway proxy (2 runs) | 10 VUs × 15s | 12,070–12,293 / 804.3–819.0 | 11.94–12.03 | 13.74–14.11 | 16.08–18.73 |
+| Authenticated consumer | 10 VUs × 20s | 142,596 / 7,129.5 | 1.17 | 2.48 | 4.28 |
+| Multi-tenant | 20 VUs × 30s | 130,879 / 4,360.7 | 3.13 | 14.10 | 23.32 |
+| Ramp | 0→50 VUs × 50s | 68,252 / 1,365.1 | 14.38 | 43.72 | 70.68 |
+| Sustained | 20 VUs × 60s | 275,240 / 4,586.0 | 3.01 | 13.40 | 22.50 |
+| Rate limit | 1 VU × 15s | 30,421 / 2,028.0 | 0.396 | 0.671 | 1.184 |
+
+Sampled gateway-container peaks: ramp 398.09% CPU / 41.66 MiB (23 samples); sustained 185.72% / 39.54 MiB (26); rate-limit 57.16% / 12.59 MiB (8). CPU can exceed 100% across cores. These are sampled peaks, not averages. The earlier full profile `20261206T071256Z-64940` remains above unchanged. These are distinct local observations, not a controlled comparison or production-capacity evidence.
+
+The production Dockerfile build passed with a synthetic `RENDER_GIT_COMMIT`; the extracted binary contained that exact SHA. Runtime Render identity and public credential responses remain pending until the follow-up release is deployed and `/version` matches its merged SHA.
+
+
 
 ### Provider, protection, and availability findings (pre-release)
 
@@ -51,6 +77,7 @@ The rate-limit scenario produced 23,337 expected HTTP 429 responses; remaining r
 - No schema/migration changes were added; existing startup migration behavior remains unchanged. Rollback procedures are documented in [`../../deployments/runbooks/rollback.md`](../../deployments/runbooks/rollback.md). No production write or load test was run.
 - Intermittent 503s/timeouts remain unexplained. Render/provider logs and account settings were not accessible in this verification environment; no cold-start assumption is made. [`../../deployments/runbooks/operations.md`](../../deployments/runbooks/operations.md) records the low-volume evidence collection and correlation procedure.
 - Low-volume public GETs before release first returned HTTP 503 for `/health`, `/readyz`, and `/version`. Subsequent requests returned `/health` 200 at 2026-12-06T07:47:48Z (11.25 s; `server: cloudflare`, `x-render-origin-server: Render`, `cf-cache-status: DYNAMIC`, CF-Ray `a659af468fb6eb9c-NRT`), `/version` 404 at 07:48:16Z, and `/readyz` 200 at 07:48:16Z. This confirms intermittent availability across the edge/origin path but does not identify a cause; the pre-release `/version` route could not identify the old backend artifact. No production writes or load were sent.
+- First post-merge deployment: GitHub Render hook run `47625399701` completed, and `/health` plus `/readyz` returned HTTP 200 at 2026-12-06T07:58:41Z, but `/version` returned HTTP 200 with `{"commit":"unknown"}`. The backend artifact SHA therefore remained unverified; the available evidence does not establish why Render's Docker build argument was unset. Cloudflare `/version.json` returned the expected first merge SHA `9fe368940c2c7135ae78b92f0523ab289ad0b635`, and the deployed page rendered with blank login fields. The follow-up branch now prefers Render's documented runtime `RENDER_GIT_COMMIT`; a post-fix deployment check is pending. No production credential probes or writes were sent after the unknown response.
 
 
 ## 1. Repository and deployment audit
@@ -187,18 +214,18 @@ At the historical review point, `.github/workflows/ci.yml` provided disposable P
 
 ## 11. CV-ready engineering achievements
 
-These statements refer to the final implementation fingerprint and the 2026-12-06 local verification above. Performance figures are from an isolated local Docker environment, not production.
+These statements are supported by the final implementation fingerprint and the local verification recorded above. Performance figures are from isolated local Docker runs, not production.
 
 **English**
 
 - Hardened multi-tenant gateway behavior by preventing spoofed tenant-metric attribution, making tenant/admin registration transactional, repairing Redis rate-limit TTL loss, and preserving streaming flush semantics; added regression and PostgreSQL/Redis integration coverage.
-- Verified the Go 1.25.0 backend with 62 passing tests, 4 opt-in integration skips, race detection, `go vet`, build, and 37.3% statement coverage; separately passed four PostgreSQL/Redis integration regressions.
-- Added source-commit traceability to Render-built backend `/version` and Cloudflare Pages-generated `/version.json`; verified build injection locally without exposing environment data.
-- In an isolated local Docker/k6 profile, measured 20 VUs for 60 seconds at 3,207 req/s (p95 17.84 ms, p99 30.67 ms) and a 0→50 VU ramp at 1,224 req/s (p95 45.31 ms, p99 73.74 ms), with zero unexpected responses. Not a production-capacity claim.
+- Verified the Go 1.25.0 backend with 68 passing test nodes (36 top-level tests and 32 subtests), 4 opt-in integration skips, and 0 failures; separately passed four PostgreSQL/Redis integration regressions, race detection, `go vet`, and build. Statement coverage: 37.6%.
+- Added backend commit identity resolution using Render's runtime commit, then embedded build SHA or `unknown`; added Cloudflare Pages-generated `/version.json`. Verified synthetic backend Docker linker injection and frontend metadata generation locally; live identity remains a post-deployment check.
+- In isolated local Docker/k6 run `20261206T081721Z-74174`, measured 20 VUs for 60 seconds at 4,586 req/s (p95 13.40 ms, p99 22.50 ms) and a 0→50 VU ramp at 1,365 req/s (p95 43.72 ms, p99 70.68 ms), with zero unexpected responses. Not a production-capacity claim.
 
 **日本語**
 
 - テナント指標ヘッダーの偽装防止、テナント／管理者登録のトランザクション化、Redis レート制限カウンターの TTL 復旧、ストリーミング時の flush 保持を実装し、回帰テストと PostgreSQL／Redis 統合テストを追加。
-- Go 1.25.0 で 62 件成功・オプトイン統合テスト 4 件スキップ・失敗 0 件を確認。race detector、`go vet`、ビルドを通過し、ステートメントカバレッジ 37.3%。PostgreSQL／Redis の統合回帰テスト 4 件も個別に成功。
-- Render ビルドのバックエンド `/version` と Cloudflare Pages ビルドの `/version.json` にソースコミット SHA を付与する仕組みを追加し、ローカルでビルド時注入を検証。
-- 隔離されたローカル Docker／k6 試験で、20 VU・60 秒において 3,207 req/s（p95 17.84 ms、p99 30.67 ms）、0→50 VU のランプで 1,224 req/s（p95 45.31 ms、p99 73.74 ms）を計測。予期しない応答は 0 件。本番処理能力を示す結果ではない。
+- Go 1.25.0 バックエンドで 68 テストノード（トップレベル 36 件、サブテスト 32 件）が成功し、オプトイン統合テスト 4 件をスキップ、失敗 0 件を確認。PostgreSQL／Redis 統合回帰テスト 4 件、race detector、`go vet`、ビルドも成功。ステートメントカバレッジは 37.6%。
+- Render の実行時コミット SHA を優先し、埋め込みビルド SHA、未指定時の `unknown` の順で解決するバックエンド識別機能と、Cloudflare Pages の `/version.json` を追加。合成 SHA による Docker linker 注入とフロントエンド metadata 生成をローカルで検証。実デプロイの識別は別途確認。
+- 隔離されたローカル Docker／k6 試験 `20261206T081721Z-74174` で、20 VU・60 秒において 4,586 req/s（p95 13.40 ms、p99 22.50 ms）、0→50 VU のランプで 1,365 req/s（p95 43.72 ms、p99 70.68 ms）を計測。予期しない応答は 0 件。本番処理能力を示す結果ではない。

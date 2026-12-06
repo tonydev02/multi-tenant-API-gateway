@@ -92,7 +92,7 @@ func main() {
 			ProxyTimeout:   cfg.ProxyTimeout,
 			Logger:         logger,
 			FrontendOrigin: cfg.FrontendOrigin,
-			BuildCommit:    buildCommit,
+			BuildCommit:    resolveBuildCommit(buildCommit, os.Getenv("RENDER_GIT_COMMIT")),
 			ReadyCheck: func(ctx context.Context) error {
 				dbPingCtx, dbCancel := context.WithTimeout(ctx, 2*time.Second)
 				defer dbCancel()

@@ -39,6 +39,18 @@
 - New isolated local k6 full profile and smoke profile are documented with run IDs, workloads, metrics, environment, and limitations in the verification report. No schema change or production write/load was made.
 - This is a pre-PR planning snapshot. PR CI, merge, provider deployment, and post-deploy public checks are not represented by these local results.
 
+## Post-merge release observation (2026-12-06)
+- PR #6 merged to `main` as `9fe368940c2c7135ae78b92f0523ab289ad0b635`. Post-merge CI run `47625296913` passed; the Cloudflare hook run `47625296905` and Render hook run `47625399701` completed successfully.
+- Cloudflare `/version.json` reports the merge SHA, and the public frontend rendered with blank login fields. Render `/health` and `/readyz` returned 200, but `/version` returned `{"commit":"unknown"}`; the backend artifact SHA is not verified. No post-detection credential probes or further deploys were made.
+- Low-volume pre-release probes first returned 503 for `/health`, `/readyz`, and `/version`; later `/health` and `/readyz` returned 200, while the old `/version` route returned 404. Provider logs/settings remain unavailable; no cause is established.
+- Follow-up research and work plan are in `.planning/ENGINEERING-VERIFICATION-PLAN.md`; branch `fix/release-build-identity` starts at the merged `main`.
+
+## Render identity follow-up (2026-12-06; pre-PR)
+- `fix/release-build-identity` is based on merged `main` SHA `9fe368940c2c7135ae78b92f0523ab289ad0b635`. Runtime resolution now prefers Render's `RENDER_GIT_COMMIT`, then the embedded SHA, then `unknown`; the Dockerfile build-argument path was independently verified using a synthetic SHA.
+- Follow-up source fingerprint: `5bbbe589d9806b3499c0f0b25476fe451ffbc4494b3fd9948c00294573a1bbb0`. Go 1.25.0: 68 passing test nodes, 4 opt-in skips, 0 failures; separate PG/Redis integrations 4/4, race/vet/build passed, coverage 37.6%. Frontend tests 2/2/build, Compose, local smoke, and full performance profile passed. Details and artifacts are in the engineering verification report.
+- The first Render deployment still returned `{"commit":"unknown"}`. No further production checks, credential probes, writes, loads, or deployment triggers were made after that result. Follow-up PR, CI, merge, single existing-hook deployment, and exact public version verification remain pending.
+
+
 
 ## Assumptions
 - MVP prioritizes architecture clarity over feature depth.
