@@ -48,7 +48,7 @@ func NewRouter(deps Dependencies) http.Handler {
 	mux.HandleFunc("GET /health", healthHandler)
 	mux.Handle("GET /readyz", readyHandler(deps.ReadyCheck))
 	mux.HandleFunc("POST /api/admin/login", loginHandler(deps.AuthStore, deps.JWTManager))
-	mux.HandleFunc("POST /api/admin/tenants/register", registerTenantHandler(deps.TenantStore, deps.AuthStore))
+	mux.HandleFunc("POST /api/admin/tenants/register", registerTenantHandler(deps.AuthStore))
 
 	mux.Handle("GET /api/admin/me", adminGuard(meHandler()))
 	mux.Handle("GET /api/admin/tenants/current", adminGuard(getCurrentTenantHandler(deps.TenantStore)))

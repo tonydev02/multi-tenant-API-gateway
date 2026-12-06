@@ -52,6 +52,31 @@ func TestAllowDecision(t *testing.T) {
 	}
 }
 
+func TestAllowCountersAreTenantScoped(t *testing.T) {
+	store := &fakeCounterStore{}
+	svc := NewService(store)
+	svc.nowFn = func() time.Time { return time.Unix(100, 0) }
+	policy := Policy{Requests: 1, Window: time.Minute}
+	route := "GET:/api/consumer/whoami"
+
+	firstA, err := svc.Allow(context.Background(), 11, route, policy)
+	if err != nil {
+		t.Fatalf("first tenant A request: %v", err)
+	}
+	firstB, err := svc.Allow(context.Background(), 22, route, policy)
+	if err != nil {
+		t.Fatalf("first tenant B request: %v", err)
+	}
+	secondA, err := svc.Allow(context.Background(), 11, route, policy)
+	if err != nil {
+		t.Fatalf("second tenant A request: %v", err)
+	}
+
+	if !firstA.Allowed || !firstB.Allowed || secondA.Allowed {
+		t.Fatalf("tenant decisions: A1=%+v B1=%+v A2=%+v; want both first requests allowed and tenant A's second request denied", firstA, firstB, secondA)
+	}
+}
+
 func TestAllowWindowReset(t *testing.T) {
 	store := &fakeCounterStore{}
 	svc := NewService(store)

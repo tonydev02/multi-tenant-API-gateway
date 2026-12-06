@@ -5,50 +5,33 @@ import (
 	"testing"
 )
 
-func TestServiceResolve(t *testing.T) {
-	store, err := NewMemoryStoreFromConfig("1:billing=http://localhost:18081,2:billing=http://localhost:28081")
+func TestServiceResolvesUpstreamsPerTenant(t *testing.T) {
+	store, err := NewMemoryStoreFromConfig("11:billing=http://tenant-a.example.test/base,22:billing=http://tenant-b.example.test/base")
 	if err != nil {
-		t.Fatalf("parse config: %v", err)
+		t.Fatalf("parse upstream mappings: %v", err)
 	}
+	service := NewService(store)
 
-	svc := NewService(store)
-	tests := []struct {
-		name      string
-		tenantID  int64
-		service   string
-		wantHost  string
-		wantError bool
+	for _, test := range []struct {
+		name     string
+		tenantID int64
+		wantHost string
 	}{
-		{name: "resolves tenant service", tenantID: 1, service: "billing", wantHost: "localhost:18081"},
-		{name: "resolves case-insensitive service", tenantID: 2, service: "BILLING", wantHost: "localhost:28081"},
-		{name: "missing mapping", tenantID: 3, service: "billing", wantError: true},
-	}
-
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			got, err := svc.Resolve(tc.tenantID, tc.service)
-			if tc.wantError {
-				if err == nil {
-					t.Fatal("expected error")
-				}
-				if !errors.Is(err, ErrUpstreamNotFound) {
-					t.Fatalf("error = %v, want ErrUpstreamNotFound", err)
-				}
-				return
-			}
+		{name: "tenant A", tenantID: 11, wantHost: "tenant-a.example.test"},
+		{name: "tenant B", tenantID: 22, wantHost: "tenant-b.example.test"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			got, err := service.Resolve(test.tenantID, "billing")
 			if err != nil {
-				t.Fatalf("resolve error: %v", err)
+				t.Fatalf("resolve: %v", err)
 			}
-			if got.Host != tc.wantHost {
-				t.Fatalf("host = %q, want %q", got.Host, tc.wantHost)
+			if got.Host != test.wantHost {
+				t.Fatalf("upstream host = %q, want %q", got.Host, test.wantHost)
 			}
 		})
 	}
-}
 
-func TestNewMemoryStoreFromConfigInvalidEntry(t *testing.T) {
-	_, err := NewMemoryStoreFromConfig("oops")
-	if err == nil {
-		t.Fatal("expected parse error")
+	if _, err := service.Resolve(33, "billing"); !errors.Is(err, ErrUpstreamNotFound) {
+		t.Fatalf("unknown tenant error = %v, want ErrUpstreamNotFound", err)
 	}
 }

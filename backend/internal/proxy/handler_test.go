@@ -25,12 +25,14 @@ func (f *fakeResolver) Resolve(int64, string) (url.URL, error) {
 }
 
 func TestProxyHandlerForwardsRequest(t *testing.T) {
-	var gotPath, gotQuery, gotMethod, gotRequestID, gotBody string
+	var gotPath, gotQuery, gotMethod, gotRequestID, gotBody, gotUpstreamHost, gotTenantID string
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotPath = r.URL.Path
 		gotQuery = r.URL.RawQuery
 		gotMethod = r.Method
 		gotRequestID = r.Header.Get(RequestIDHeader)
+		gotUpstreamHost = r.Header.Get(ProxyUpstreamHostHeader)
+		gotTenantID = r.Header.Get("X-Gateway-Tenant-ID")
 		body, _ := io.ReadAll(r.Body)
 		gotBody = string(body)
 		w.WriteHeader(http.StatusCreated)
@@ -47,6 +49,8 @@ func TestProxyHandlerForwardsRequest(t *testing.T) {
 
 	req := httptest.NewRequest(http.MethodPost, "/api/consumer/proxy/billing/invoices?id=42", strings.NewReader("payload"))
 	req.Header.Set(RequestIDHeader, "rid-123")
+	req.Header.Set(ProxyUpstreamHostHeader, "attacker.invalid")
+	req.Header.Set("X-Gateway-Tenant-ID", "999")
 	req = req.WithContext(auth.WithClaims(req.Context(), auth.Claims{TenantID: 1}))
 	rec := httptest.NewRecorder()
 
@@ -69,6 +73,10 @@ func TestProxyHandlerForwardsRequest(t *testing.T) {
 	}
 	if gotBody != "payload" {
 		t.Fatalf("upstream body = %q", gotBody)
+	}
+
+	if gotUpstreamHost != "" || gotTenantID != "" {
+		t.Fatalf("untrusted internal headers reached upstream: upstream_host=%q tenant_id=%q", gotUpstreamHost, gotTenantID)
 	}
 }
 

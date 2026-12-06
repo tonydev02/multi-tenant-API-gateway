@@ -11,9 +11,16 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
+const incrementWithExpiryScript = `
+local count = redis.call("INCR", KEYS[1])
+if redis.call("PTTL", KEYS[1]) < 0 then
+  redis.call("PEXPIRE", KEYS[1], ARGV[1])
+end
+return count
+`
+
 type redisCounterClient interface {
-	Incr(ctx context.Context, key string) *redis.IntCmd
-	Expire(ctx context.Context, key string, expiration time.Duration) *redis.BoolCmd
+	Eval(ctx context.Context, script string, keys []string, args ...interface{}) *redis.Cmd
 }
 
 // RedisStore is the counter store backed by Redis.
@@ -87,18 +94,8 @@ func newRedisClientFromAddr(addr, username, password string, db int, useTLS bool
 
 func (s *RedisStore) Increment(ctx context.Context, tenantID int64, route string, windowStart time.Time, window time.Duration) (int64, error) {
 	key := rateLimitKey(tenantID, route, windowStart)
-	count, err := s.client.Incr(ctx, key).Result()
-	if err != nil {
-		return 0, err
-	}
-
-	if count == 1 {
-		if err := s.client.Expire(ctx, key, window+5*time.Second).Err(); err != nil {
-			return 0, err
-		}
-	}
-
-	return count, nil
+	ttlMilliseconds := (window + 5*time.Second).Milliseconds()
+	return s.client.Eval(ctx, incrementWithExpiryScript, []string{key}, ttlMilliseconds).Int64()
 }
 
 func rateLimitKey(tenantID int64, route string, windowStart time.Time) string {
