@@ -1,0 +1,51 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/gateway.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 34s max duration (incl. graceful stop):
+              * workload: 2 looping VUs for 4s (gracefulStop: 30s)
+
+
+running (01.0s), 2/2 VUs, 166 complete and 0 interrupted iterations
+workload   [  25% ] 2 VUs  1.0s/4s
+
+running (02.0s), 2/2 VUs, 336 complete and 0 interrupted iterations
+workload   [  50% ] 2 VUs  2.0s/4s
+
+running (03.0s), 2/2 VUs, 502 complete and 0 interrupted iterations
+workload   [  75% ] 2 VUs  3.0s/4s
+
+running (04.0s), 2/2 VUs, 668 complete and 0 interrupted iterations
+workload   [ 100% ] 2 VUs  4s
+
+     ✓ response status is expected
+
+   ✓ checks.........................: 100.00% 670 out of 670
+     data_received..................: 127 kB  32 kB/s
+     data_sent......................: 120 kB  30 kB/s
+     http_req_blocked...............: avg=8.02µs  min=834ns   med=2.5µs   max=1.91ms   p(90)=3.66µs  p(95)=4.6µs   p(99)=49.01µs 
+     http_req_connecting............: avg=747ns   min=0s      med=0s      max=303.25µs p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_duration..............: avg=11.84ms min=10.7ms  med=11.8ms  max=20.96ms  p(90)=12.38ms p(95)=12.53ms p(99)=12.99ms 
+       { expected_response:true }...: avg=11.84ms min=10.7ms  med=11.8ms  max=20.96ms  p(90)=12.38ms p(95)=12.53ms p(99)=12.99ms 
+     http_req_failed................: 0.00%   0 out of 670
+     http_req_receiving.............: avg=42.34µs min=8.58µs  med=35.39µs max=442µs    p(90)=70.07µs p(95)=82.05µs p(99)=150.77µs
+     http_req_sending...............: avg=11.7µs  min=3.12µs  med=8.25µs  max=1.92ms   p(90)=11.34µs p(95)=14.01µs p(99)=36.82µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s      
+     http_req_waiting...............: avg=11.78ms min=10.67ms med=11.76ms max=20.79ms  p(90)=12.34ms p(95)=12.46ms p(99)=12.92ms 
+     http_reqs......................: 670     167.280738/s
+     iteration_duration.............: avg=11.94ms min=10.75ms med=11.89ms max=22.02ms  p(90)=12.52ms p(95)=12.65ms p(99)=13.12ms 
+     iterations.....................: 670     167.280738/s
+   ✓ unexpected_http_responses......: 0       0/s
+     vus............................: 2       min=2          max=2
+     vus_max........................: 2       min=2          max=2
+
+
+running (04.0s), 0/2 VUs, 670 complete and 0 interrupted iterations
+workload ✓ [ 100% ] 2 VUs  4s

@@ -30,7 +30,7 @@ This folder contains a learning-first path to deploy the gateway to the public i
 - `CLOUDFLARE_PAGES_DEPLOY_HOOK_URL`
 
 ## Build identity
-- Render's Docker build embeds the provider-supplied `RENDER_GIT_COMMIT`; `GET /version` returns only that source commit, or `unknown` for a local build without metadata.
+- The backend Dockerfile accepts an optional `RENDER_GIT_COMMIT` build argument for linker metadata. At runtime, `/version` prefers Render's reserved `RENDER_GIT_COMMIT`, then the embedded value, then `unknown`; it exposes only the commit.
 - The backend deploy hook passes the successful CI run's source revision, or the manually selected revision, through Render's documented `ref` parameter. Verify `/version` after deploy; a successful hook only means a deploy was requested.
 - Cloudflare Pages must build the `frontend/` project with `npm run build`. Its `postbuild` step writes `dist/version.json` from the Pages-build-provided `CF_PAGES_COMMIT_SHA`; check the deployed `/version.json` to identify the artifact.
 - Pages repository/build/hook settings are configured in Cloudflare and are not represented in this repository. See [`docs/verification/provider-build-mechanisms.md`](../docs/verification/provider-build-mechanisms.md).
