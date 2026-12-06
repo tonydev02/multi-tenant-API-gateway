@@ -80,12 +80,13 @@ These are isolated local measurements, not production capacity. The report prese
 
 Backend `/version` returns only Render's deployed `RENDER_GIT_COMMIT` when available, then falls back to an embedded build-time SHA or `unknown`. Cloudflare Pages emits `/version.json` from `CF_PAGES_COMMIT_SHA`. Verify these provider-built values; a successful deployment hook alone does not identify the artifact. Provider project settings remain external; see the [deployment guide](deployments/README.md).
 
-## Known limitations
+## Known limitations and future improvements
 
 - Traffic metrics are in-memory and reset on restart; fixed-window limits can admit boundary bursts.
 - No persistent metrics backend, distributed tracing exporter, alerting, or frontend end-to-end test suite.
 - Intermittent public 503/timeouts have not been attributed; provider logs/account configuration are not available in this repository.
 - No production load testing or production-capacity claim. Only low-volume read-only public health/version checks and missing/invalid credential responses have been verified; valid authenticated flows and production write workflows remain untested.
+- Future improvements: add persistent metrics/alerting and distributed tracing, expand frontend end-to-end coverage, and investigate intermittent availability when provider evidence is available.
 
 ## Technical review
 
