@@ -1,0 +1,3 @@
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/auth	0.244s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/http	0.311s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/ratelimit	0.163s

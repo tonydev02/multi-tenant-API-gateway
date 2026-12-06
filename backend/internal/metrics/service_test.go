@@ -1,6 +1,7 @@
 package metrics
 
 import (
+	"sync"
 	"testing"
 	"time"
 )
@@ -45,5 +46,40 @@ func TestServiceIgnoresInvalidTenant(t *testing.T) {
 	got := svc.Summary(0)
 	if got.TotalRequests != 0 {
 		t.Fatalf("total_requests = %d, want 0", got.TotalRequests)
+	}
+}
+
+func TestServiceRecordConcurrentTenantIsolation(t *testing.T) {
+	const (
+		workers          = 16
+		recordsPerWorker = 2000
+	)
+	service := NewService()
+	start := make(chan struct{})
+	var workersDone sync.WaitGroup
+
+	for worker := range workers {
+		tenantID := int64(worker%2 + 1)
+		workersDone.Add(1)
+		go func() {
+			defer workersDone.Done()
+			<-start
+			for range recordsPerWorker {
+				service.Record(tenantID, 200, 2*time.Millisecond)
+			}
+		}()
+	}
+	close(start)
+	workersDone.Wait()
+
+	wantRequestsPerTenant := int64(workers / 2 * recordsPerWorker)
+	for _, tenantID := range []int64{1, 2} {
+		got := service.Summary(tenantID)
+		if got.TotalRequests != wantRequestsPerTenant || got.Status2xx != wantRequestsPerTenant {
+			t.Errorf("tenant %d totals = %+v, want %d successful requests", tenantID, got, wantRequestsPerTenant)
+		}
+		if got.AvgLatencyMS != 2 {
+			t.Errorf("tenant %d average latency = %dms, want 2ms", tenantID, got.AvgLatencyMS)
+		}
 	}
 }

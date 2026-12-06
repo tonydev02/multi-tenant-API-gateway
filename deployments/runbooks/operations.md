@@ -16,6 +16,11 @@
 4. Neon and Upstash dashboards:
    - Confirm connection stability and no hard-limit throttling.
 
+## Build identity
+- Compare `GET /version` with the source revision selected for the Render deploy. The endpoint reports the provider-built backend commit; a successful hook response alone does not prove deployment completion.
+- Compare the deployed frontend `/version.json` `commit` with Cloudflare Pages build records. The Pages build's `CF_PAGES_COMMIT_SHA` is authoritative; the separate hook workflow SHA is not.
+- If provider logs are unavailable, record the identity as unverified rather than inferring it from GitHub Actions.
+
 ## Suggested alert thresholds (free-tier friendly)
 - Backend unhealthy (`/health` or `/readyz` fails for 2 consecutive checks / 5 minutes).
 - `5xx` responses > 2% for 10 minutes.
@@ -27,3 +32,6 @@
 3. Correlate route + tenant + status + latency.
 4. Check dependency health (`/readyz`, Neon, Upstash).
 5. Mitigate (rollback or env fix), then verify with smoke script.
+6. For intermittent 503s/timeouts, capture UTC time, status, `X-Request-ID`, and `CF-Ray` (when present) from a single low-volume GET. Compare `/health`, `/readyz`, and `/version` without repeatedly triggering deployments.
+7. Correlate that interval and version with Render startup/shutdown, listener, restart/resource-limit, and health-check logs; compare PostgreSQL/Redis readiness with Neon/Upstash connectivity and limit events; inspect Cloudflare edge-to-origin errors using the `CF-Ray` value.
+8. If provider-specific logs/account access are unavailable, leave the cause unresolved. Do not assume cold starts; if a regression is tied to the new deploy, stop further deploy attempts and follow `rollback.md`.

@@ -23,6 +23,9 @@ func requestIDFromContext(ctx context.Context) (string, bool) {
 func withRequestID() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			// This internal header is trusted only when authentication middleware sets it.
+			r.Header.Del(gatewayTenantIDHeader)
+
 			requestID := r.Header.Get(requestIDHeader)
 			if requestID == "" {
 				requestID = generateRequestID()

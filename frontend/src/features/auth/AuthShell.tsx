@@ -9,8 +9,8 @@ type AuthShellProps = {
 
 export function AuthShell({ onAuthenticated }: AuthShellProps) {
   const [mode, setMode] = useState<Mode>("login");
-  const [email, setEmail] = useState("admin@acme.local");
-  const [password, setPassword] = useState("changeme123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [tenantName, setTenantName] = useState("Acme");
   const [tenantSlug, setTenantSlug] = useState("acme");
   const [message, setMessage] = useState("");

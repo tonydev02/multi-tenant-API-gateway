@@ -1,0 +1,19 @@
+=== RUN   TestPostgresAPIKeysRemainTenantScoped
+=== RUN   TestPostgresAPIKeysRemainTenantScoped/tenant_A_credential
+=== RUN   TestPostgresAPIKeysRemainTenantScoped/tenant_B_credential
+--- PASS: TestPostgresAPIKeysRemainTenantScoped (0.10s)
+    --- PASS: TestPostgresAPIKeysRemainTenantScoped/tenant_A_credential (0.00s)
+    --- PASS: TestPostgresAPIKeysRemainTenantScoped/tenant_B_credential (0.00s)
+PASS
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/auth	0.238s
+=== RUN   TestRegisterTenantRollsBackWhenAdminEmailAlreadyExists
+--- PASS: TestRegisterTenantRollsBackWhenAdminEmailAlreadyExists (0.11s)
+PASS
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/http	0.237s
+=== RUN   TestRedisStoreRepairsExpiryAfterPermissionFailure
+--- PASS: TestRedisStoreRepairsExpiryAfterPermissionFailure (0.01s)
+=== RUN   TestRedisStoreCountersRemainTenantScoped
+--- PASS: TestRedisStoreCountersRemainTenantScoped (0.00s)
+PASS
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/ratelimit	0.115s
+Disposable PostgreSQL/Redis integration regressions: PASS.

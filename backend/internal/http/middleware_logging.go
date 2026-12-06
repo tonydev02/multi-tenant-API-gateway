@@ -26,6 +26,10 @@ func (r *statusRecorder) WriteHeader(statusCode int) {
 	r.ResponseWriter.WriteHeader(statusCode)
 }
 
+func (r *statusRecorder) Unwrap() http.ResponseWriter {
+	return r.ResponseWriter
+}
+
 func withRequestLogging(logger *slog.Logger, recorder trafficRecorder) func(http.Handler) http.Handler {
 	if logger == nil {
 		logger = slog.Default()

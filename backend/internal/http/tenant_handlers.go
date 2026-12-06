@@ -24,7 +24,7 @@ type updateTenantRequest struct {
 	Name string `json:"name"`
 }
 
-func registerTenantHandler(tenantStore *tenant.Store, authStore *auth.Store) http.HandlerFunc {
+func registerTenantHandler(authStore *auth.Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var req registerTenantRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -36,20 +36,14 @@ func registerTenantHandler(tenantStore *tenant.Store, authStore *auth.Store) htt
 			return
 		}
 
-		t, err := tenantStore.Create(r.Context(), req.TenantName, req.TenantSlug)
-		if err != nil {
-			writeError(w, http.StatusBadRequest, "failed to create tenant")
-			return
-		}
-
 		hash, err := auth.HashPassword(req.Password)
 		if err != nil {
 			writeError(w, http.StatusInternalServerError, "failed to hash password")
 			return
 		}
-		admin, err := authStore.CreateAdminUser(r.Context(), t.ID, req.Email, hash)
+		t, admin, err := authStore.CreateTenantWithAdmin(r.Context(), req.TenantName, req.TenantSlug, req.Email, hash)
 		if err != nil {
-			writeError(w, http.StatusBadRequest, "failed to create admin")
+			writeError(w, http.StatusBadRequest, "failed to register tenant")
 			return
 		}
 

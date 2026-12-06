@@ -1,0 +1,40 @@
+toolchain: go version go1.26.0 darwin/arm64
+test files: 21
+
+top-level Test functions: 38
+
+go test summary: {
+  "executed_nodes": 63,
+  "top_level_runs": 38,
+  "subtest_runs": 25,
+  "passed": 59,
+  "failed": 0,
+  "skipped": 4
+}
+go vet: PASS
+go build: PASS
+?   	github.com/namta/multi-tenant-api-gateway/backend/cmd/server	[no test files]
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/auth	1.352s
+?   	github.com/namta/multi-tenant-api-gateway/backend/internal/config	[no test files]
+?   	github.com/namta/multi-tenant-api-gateway/backend/internal/db	[no test files]
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/http	1.342s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/metrics	1.331s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/proxy	1.328s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/ratelimit	1.319s
+?   	github.com/namta/multi-tenant-api-gateway/backend/internal/tenant	[no test files]
+go test -race: PASS
+	github.com/namta/multi-tenant-api-gateway/backend/cmd/server		coverage: 0.0% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/auth	0.318s	coverage: 22.3% of statements
+	github.com/namta/multi-tenant-api-gateway/backend/internal/config		coverage: 0.0% of statements
+	github.com/namta/multi-tenant-api-gateway/backend/internal/db		coverage: 0.0% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/http	0.357s	coverage: 47.7% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/metrics	0.310s	coverage: 100.0% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/proxy	0.342s	coverage: 76.9% of statements
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/ratelimit	0.338s	coverage: 35.4% of statements
+	github.com/namta/multi-tenant-api-gateway/backend/internal/tenant		coverage: 0.0% of statements
+total:												(statements)			36.9%
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/auth	0.244s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/http	0.311s
+ok  	github.com/namta/multi-tenant-api-gateway/backend/internal/ratelimit	0.163s
+opt-in PostgreSQL/Redis integration regressions: PASS
+artifacts: ../docs/verification/backend-results/go1.26.0-3qJSsI

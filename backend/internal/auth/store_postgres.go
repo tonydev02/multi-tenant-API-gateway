@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+
+	"github.com/namta/multi-tenant-api-gateway/backend/internal/tenant"
 )
 
 // Store provides auth persistence in PostgreSQL.
@@ -32,6 +34,52 @@ func (s *Store) CreateAdminUser(ctx context.Context, tenantID int64, email, pass
 		return AdminUser{}, fmt.Errorf("create admin user: %w", err)
 	}
 	return user, nil
+}
+func (s *Store) CreateTenantWithAdmin(ctx context.Context, tenantName, tenantSlug, email, passwordHash string) (tenant.Tenant, AdminUser, error) {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return tenant.Tenant{}, AdminUser{}, fmt.Errorf("begin tenant registration: %w", err)
+	}
+	defer func() {
+		_ = tx.Rollback()
+	}()
+
+	var createdTenant tenant.Tenant
+	err = tx.QueryRowContext(ctx, `
+		INSERT INTO tenants (name, slug)
+		VALUES ($1, $2)
+		RETURNING id, name, slug, created_at, updated_at
+	`, tenantName, tenantSlug).Scan(
+		&createdTenant.ID,
+		&createdTenant.Name,
+		&createdTenant.Slug,
+		&createdTenant.CreatedAt,
+		&createdTenant.UpdatedAt,
+	)
+	if err != nil {
+		return tenant.Tenant{}, AdminUser{}, fmt.Errorf("create tenant: %w", err)
+	}
+
+	var admin AdminUser
+	err = tx.QueryRowContext(ctx, `
+		INSERT INTO admin_users (tenant_id, email, password_hash)
+		VALUES ($1, $2, $3)
+		RETURNING id, tenant_id, email, password_hash, created_at
+	`, createdTenant.ID, email, passwordHash).Scan(
+		&admin.ID,
+		&admin.TenantID,
+		&admin.Email,
+		&admin.PasswordHash,
+		&admin.CreatedAt,
+	)
+	if err != nil {
+		return tenant.Tenant{}, AdminUser{}, fmt.Errorf("create admin user: %w", err)
+	}
+
+	if err := tx.Commit(); err != nil {
+		return tenant.Tenant{}, AdminUser{}, fmt.Errorf("commit tenant registration: %w", err)
+	}
+	return createdTenant, admin, nil
 }
 
 func (s *Store) GetAdminByEmail(ctx context.Context, email string) (AdminUser, error) {
