@@ -22,7 +22,7 @@ This folder contains a learning-first path to deploy the gateway to the public i
 3. Provision Upstash Redis and confirm host/password details (`REDIS_TLS=true`).
 4. Deploy backend on Render using `backend/Dockerfile` and backend env variables.
 5. Deploy frontend on Cloudflare Pages with `VITE_API_BASE_URL` pointing to backend URL.
-6. Run `scripts/smoke_public.sh` against public endpoints.
+6. Run `scripts/smoke_public.sh` only against disposable staging; it creates persistent tenant/admin/API-key data and must not be run against production.
 7. After manual validation, enable GitHub Actions deploy automation.
 
 ## Required secrets for CI/CD
