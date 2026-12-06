@@ -34,6 +34,7 @@
 ## Release integration (2026-12-06; pre-PR snapshot)
 - Rechecked the original verification fingerprint (`0665213a15de720f2377439c219375f29ce5e4d01bdb52c3e1f6d3b0838f8eeb`) before adding release traceability; final source fingerprint is recorded in `docs/verification/engineering-verification-report.md`.
 - Added backend `/version` from the Render build commit and frontend `/version.json` from the Cloudflare Pages build commit. Local tests/builds verified the endpoint contract and both injection paths.
+- Removed hardcoded example login credentials from the public frontend form. The backend's synthetic local bootstrap defaults remain development-only; live Render settings are external and not verified here.
 - Go 1.25.0 suite: 62 pass, 4 opt-in skips, 0 failures; separate PostgreSQL/Redis regressions 4/4 pass; race, vet, build pass; coverage 37.3%. Frontend tests 2/2 and build pass.
 - New isolated local k6 full profile and smoke profile are documented with run IDs, workloads, metrics, environment, and limitations in the verification report. No schema change or production write/load was made.
 - This is a pre-PR planning snapshot. PR CI, merge, provider deployment, and post-deploy public checks are not represented by these local results.
